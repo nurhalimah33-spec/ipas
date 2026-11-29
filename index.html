@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ujian Online Fiqih - Kelas 1 SD/MI</title>
-  <!-- Google Fonts ramah anak: Fredoka & Nunito -->
+  <title>Ujian Online Bahasa Inggris - Kelas 1 MI/SD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- Canvas Confetti untuk animasi bintang & perayaan -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -49,7 +47,7 @@
       position: relative;
     }
 
-    /* Dekorasi Latar Kartun Lucu (Awan, Bintang, Pelangi) */
+    /* Dekorasi Kartun Melayang */
     .bg-deco {
       position: fixed;
       z-index: 0;
@@ -67,7 +65,7 @@
       50% { transform: translateY(-12px) rotate(6deg); }
     }
 
-    /* Tombol Suara di Pojok Atas */
+    /* Tombol Suara Opsional */
     .sound-toggle {
       position: fixed;
       top: 14px;
@@ -120,7 +118,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Badge Mata Pelajaran */
     .subject-badge {
       display: inline-block;
       background: var(--yellow-pastel);
@@ -134,19 +131,18 @@
       margin-bottom: 12px;
     }
 
-    /* Ilustrasi Kartun 3D SVG/Emoji Showcase */
+    /* Ilustrasi Anak Sekolah Ceria */
     .hero-illustration {
       width: 150px;
       height: 150px;
       margin: 0 auto 14px;
-      background: linear-gradient(135deg, var(--mint-pastel), var(--blue-pastel));
+      background: linear-gradient(135deg, var(--pink-pastel), var(--yellow-pastel));
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 5px solid #FFFFFF;
-      box-shadow: 0 8px 20px rgba(6, 214, 160, 0.25);
-      position: relative;
+      box-shadow: 0 8px 20px rgba(255, 93, 143, 0.25);
     }
     .hero-illustration svg {
       width: 112px;
@@ -170,7 +166,6 @@
       font-weight: 700;
     }
 
-    /* Form Input Ramah Anak */
     .form-group {
       margin-bottom: 18px;
     }
@@ -200,7 +195,6 @@
       box-shadow: 0 0 0 4px rgba(131, 56, 236, 0.15);
     }
 
-    /* Tombol Utama Besar */
     .btn-big {
       width: 100%;
       padding: 17px 24px;
@@ -226,9 +220,6 @@
       color: #FFFFFF;
       box-shadow: 0 7px 0 #059669, 0 12px 20px rgba(6, 214, 160, 0.3);
       text-shadow: 0 2px 2px rgba(0,0,0,0.15);
-    }
-    .btn-start:hover {
-      filter: brightness(1.04);
     }
 
     .btn-pink {
@@ -274,7 +265,7 @@
       justify-content: center;
     }
 
-    /* Header Halaman Soal & Progress Bar */
+    /* Header Soal & Progress Bar */
     .quiz-header {
       display: flex;
       justify-content: space-between;
@@ -321,7 +312,7 @@
       transition: width 0.4s ease;
     }
 
-    /* Kotak Soal */
+    /* Kotak Soal & Wadah Gambar */
     .question-card {
       background: #FFFDF5;
       border: 3px solid var(--yellow-bright);
@@ -330,13 +321,17 @@
       margin-bottom: 18px;
       text-align: center;
     }
-    .question-img {
+    .question-media {
+      margin: 0 auto 14px;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 12px 16px;
+      border: 3px solid var(--blue-pastel);
+      box-shadow: 0 4px 12px rgba(58, 134, 255, 0.1);
       max-width: 100%;
-      max-height: 180px;
-      border-radius: 16px;
-      margin-bottom: 12px;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
     .question-text {
       font-size: 1.32rem;
@@ -364,7 +359,7 @@
       border: 3px solid transparent;
       cursor: pointer;
       font-family: 'Nunito', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--text-main);
       transition: all 0.18s ease;
@@ -404,7 +399,6 @@
     .option-btn[data-opt="B"] .option-letter { background: #FF5D8F; }
     .option-btn[data-opt="C"] .option-letter { background: #06D6A0; }
 
-    /* Tanda Visual Jelas Saat Dipilih */
     .option-btn.selected {
       transform: translateY(2px);
       border-width: 4px;
@@ -480,7 +474,6 @@
     }
     .feedback-overlay.show {
       display: flex;
-      animation: fadeIn 0.2s ease;
     }
     .feedback-card {
       background: #FFFFFF;
@@ -606,7 +599,6 @@
       color: #334155;
     }
 
-    /* Alert ringan */
     .toast-alert {
       background: #FEF3C7;
       border: 2px solid #F59E0B;
@@ -626,7 +618,7 @@
       }
       .title-welcome { font-size: 1.48rem; }
       .question-text { font-size: 1.2rem; }
-      .option-btn { font-size: 1.08rem; padding: 12px 14px; }
+      .option-btn { font-size: 1.1rem; padding: 12px 14px; }
     }
   </style>
 </head>
@@ -648,51 +640,49 @@
     <!-- ==================== 1. HALAMAN LOGIN ==================== -->
     <div id="screen-login" class="screen active">
       <div style="text-align: center;">
-        <span class="subject-badge">🕌 Evaluasi Fiqih • Kelas 1 SD/MI</span>
+        <span class="subject-badge">🇬🇧 Bahasa Inggris • Kelas 1 MI/SD</span>
       </div>
 
       <!-- Ilustrasi Kartun Anak Sekolah Ceria (SVG) -->
       <div class="hero-illustration">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <!-- Lingkaran cahaya -->
-          <circle cx="60" cy="60" r="52" fill="#FFF3B0"/>
-          <!-- Rambut / Peci -->
-          <path d="M35 45 C35 24, 85 24, 85 45 Z" fill="#2B2D42"/>
-          <rect x="37" y="39" width="46" height="6" rx="3" fill="#FFD166"/>
+          <circle cx="60" cy="60" r="52" fill="#E0F4FF"/>
+          <!-- Rambut / Kerudung Ceria -->
+          <path d="M32 58 C32 24, 88 24, 88 58 L88 86 L32 86 Z" fill="#FF85A1"/>
           <!-- Wajah -->
-          <circle cx="60" cy="62" r="24" fill="#FFD6BA"/>
+          <circle cx="60" cy="60" r="22" fill="#FFD6BA"/>
           <!-- Pipi merona -->
-          <circle cx="46" cy="66" r="4" fill="#FF8FA3" opacity="0.7"/>
-          <circle cx="74" cy="66" r="4" fill="#FF8FA3" opacity="0.7"/>
+          <circle cx="47" cy="64" r="3.8" fill="#FF5D8F" opacity="0.65"/>
+          <circle cx="73" cy="64" r="3.8" fill="#FF5D8F" opacity="0.65"/>
           <!-- Mata berbinar -->
-          <circle cx="51" cy="58" r="3.5" fill="#2B2D42"/>
-          <circle cx="52" cy="57" r="1.2" fill="#FFFFFF"/>
-          <circle cx="69" cy="58" r="3.5" fill="#2B2D42"/>
-          <circle cx="70" cy="57" r="1.2" fill="#FFFFFF"/>
+          <circle cx="52" cy="56" r="3.3" fill="#2B2D42"/>
+          <circle cx="53" cy="55" r="1.2" fill="#FFFFFF"/>
+          <circle cx="68" cy="56" r="3.3" fill="#2B2D42"/>
+          <circle cx="69" cy="55" r="1.2" fill="#FFFFFF"/>
           <!-- Senyum lebar -->
-          <path d="M51 68 Q60 77 69 68" stroke="#D9386A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M52 66 Q60 74 68 66" stroke="#D9386A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
           <!-- Baju Sekolah -->
-          <path d="M34 106 C34 86, 86 86, 86 106 Z" fill="#3A86FF"/>
+          <path d="M34 106 C34 86, 86 86, 86 106 Z" fill="#06D6A0"/>
           <polygon points="60,86 52,96 60,93 68,96" fill="#FFFFFF"/>
-          <!-- Bintang kecil -->
-          <text x="14" y="34" font-size="16">⭐</text>
-          <text x="90" y="36" font-size="15">✨</text>
+          <!-- Bintang & Buku kecil -->
+          <text x="12" y="34" font-size="16">⭐</text>
+          <text x="90" y="36" font-size="15">📚</text>
         </svg>
       </div>
 
       <h1 class="title-welcome">SELAMAT DATANG DI UJIAN ONLINE</h1>
-      <p class="subtitle-welcome">Ayo isi nama dan kelasmu dulu sebelum bermain dan belajar! 🌟</p>
+      <p class="subtitle-welcome">MI Mathla'ul Anwar Buaranjati • Ayo isi nama dan kelasmu dulu! 🌟</p>
 
       <div id="loginAlert" class="toast-alert"></div>
 
       <div class="form-group">
         <label for="inputNama">🧒 Nama Lengkap Siswa</label>
-        <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Fauzan" autocomplete="off" />
+        <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Alif Pratama" autocomplete="off" />
       </div>
 
       <div class="form-group">
         <label for="inputKelas">🏫 Kelas</label>
-        <input type="text" id="inputKelas" class="form-control" placeholder="Contoh: 1A atau 1 Al-Fatihah" autocomplete="off" />
+        <input type="text" id="inputKelas" class="form-control" placeholder="Contoh: 1A atau I/Ganjil" autocomplete="off" />
       </div>
 
       <button class="btn-big btn-start" onclick="goToInstructions()">
@@ -704,8 +694,8 @@
     <div id="screen-rules" class="screen">
       <div style="text-align: center;">
         <span class="subject-badge">📋 Petunjuk Pengerjaan</span>
-        <h2 class="title-welcome" style="font-size: 1.55rem;">Halo, <span id="greetName" style="color:#FF5D8F;">Anak Hebat</span>! 👋</h2>
-        <p class="subtitle-welcome" style="margin-bottom: 10px;">Baca aturan mainnya sebentar ya:</p>
+        <h2 class="title-welcome" style="font-size: 1.55rem;">Hello, <span id="greetName" style="color:#FF5D8F;">Anak Hebat</span>! 👋</h2>
+        <p class="subtitle-welcome" style="margin-bottom: 10px;">Baca petunjuknya sebelum mulai mengerjakan ya:</p>
       </div>
 
       <div class="rules-box">
@@ -750,13 +740,11 @@
       <div id="quizAlert" class="toast-alert">Pilih salah satu jawaban A, B, atau C dulu ya! 😊</div>
 
       <div class="question-card">
-        <img id="qImage" class="question-img" src="" alt="Gambar Soal" style="display:none;" />
+        <div id="qMedia" class="question-media"></div>
         <div class="question-text" id="qText">Memuat soal...</div>
       </div>
 
-      <div class="options-list" id="optionsContainer">
-        <!-- Tombol A, B, C dirender lewat JS -->
-      </div>
+      <div class="options-list" id="optionsContainer"></div>
 
       <div class="nav-buttons">
         <button class="btn-nav btn-prev" id="btnPrev" onclick="prevQuestion()">
@@ -772,7 +760,7 @@
     <div id="screen-result" class="screen">
       <div class="result-trophy" id="resultTrophy">🏆</div>
       <h2 class="title-welcome" style="font-size: 1.65rem;">SELAMAT! KAMU HEBAT! 🎉</h2>
-      <p class="subtitle-welcome" style="margin-bottom: 6px;">Kamu telah menyelesaikan ujian Fiqih dengan baik.</p>
+      <p class="subtitle-welcome" style="margin-bottom: 6px;">Kamu telah menyelesaikan ujian Bahasa Inggris dengan baik.</p>
 
       <div style="text-align:center; font-size:1.15rem; font-weight:800; color:#3A86FF;">
         Nama: <span id="resNama">-</span> (<span id="resKelas">-</span>)
@@ -784,7 +772,7 @@
       </div>
 
       <div style="text-align: center;">
-        <div class="predikat-badge" id="resPredikat">🌟 Sangat Baik (Mumtaz)</div>
+        <div class="predikat-badge" id="resPredikat">🌟 Sangat Baik (Excellent)</div>
       </div>
 
       <div class="stats-grid">
@@ -825,161 +813,180 @@
     // =========================================================================
     // KONFIGURASI URL GOOGLE APPS SCRIPT (GANTI DENGAN URL WEB APP ANDA)
     // =========================================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1tqyJk5dwunhJ4h5VVqQm9LLBYfRSzMWYu0mnt5EiW3gKt4z048uzdKNK1d3nM0d1/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6BcblRQLO1cVdg7UUZ5kyx7eihNKnEqvyktwxAdBe30nr79JC3KUxJ6DMq_YPUDut/exec";
 
     // =========================================================================
-    // BANK SOAL EVALUASI FIQIH KELAS 1 SD/MI (25 SOAL DARI GAMBAR)
+    // ILUSTRASI SVG UNTUK SOAL BERGAMBAR (NO. 9, 10, 24, 25)
+    // =========================================================================
+    const svgEraserSingle = `
+      <svg width="160" height="90" viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-12 80 45)">
+          <rect x="25" y="24" width="110" height="44" rx="10" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+          <rect x="52" y="24" width="60" height="44" fill="#A2D2FF" stroke="#2B2D42" stroke-width="3.5"/>
+          <line x1="32" y1="34" x2="46" y2="34" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>`;
+
+    const svgBook = `
+      <svg width="150" height="105" viewBox="0 0 150 105" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 22 Q46 14 75 26 Q104 14 132 22 L132 86 Q104 78 75 90 Q46 78 18 86 Z" fill="#FFFDF5" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+        <line x1="75" y1="26" x2="75" y2="90" stroke="#2B2D42" stroke-width="3"/>
+        <path d="M28 36 Q48 31 65 38" stroke="#3A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M28 49 Q48 44 65 51" stroke="#3A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M28 62 Q48 57 65 64" stroke="#3A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M85 38 Q102 31 122 36" stroke="#FF5D8F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M85 51 Q102 44 122 49" stroke="#FF5D8F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M85 64 Q102 57 122 62" stroke="#FF5D8F" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>`;
+
+    const svgFiveErasers = `
+      <svg width="290" height="75" viewBox="0 0 290 75" xmlns="http://www.w3.org/2000/svg">
+        ${[0, 1, 2, 3, 4].map(i => `
+          <g transform="translate(${10 + i * 55}, 14) rotate(-18 22 22)">
+            <rect x="4" y="8" width="38" height="24" rx="5" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.5"/>
+            <rect x="13" y="8" width="20" height="24" fill="#FFAFCC" stroke="#2B2D42" stroke-width="2.5"/>
+          </g>
+        `).join("")}
+      </svg>`;
+
+    const svgNumberSix = `
+      <svg width="110" height="105" viewBox="0 0 110 105" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="55" cy="52" r="44" fill="#FFF3B0" stroke="#FFD166" stroke-width="4"/>
+        <text x="55" y="75" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5">6</text>
+      </svg>`;
+
+    // =========================================================================
+    // BANK SOAL BAHASA INGGRIS KELAS 1 MI/SD (25 SOAL DARI GAMBAR)
     // =========================================================================
     const questions = [
       {
-        q: "1. Rukun Islam adalah ....",
-        options: { A: "akhlak mulia", B: "dasar agama Islam", C: "tata cara belajar" },
-        answer: "B",
-        img: ""
+        q: "1. Bahasa Inggrisnya “Selamat pagi” adalah ....",
+        options: { A: "good morning", B: "good afternoon", C: "good night" },
+        answer: "A"
       },
       {
-        q: "2. Ada berapa jumlah rukun Islam?",
-        options: { A: "3", B: "4", C: "5" },
+        q: "2. Bahasa Inggrisnya “Selamat siang” adalah ....",
+        options: { A: "good morning", B: "good afternoon", C: "good night" },
+        answer: "B"
+      },
+      {
+        q: "3. Arti dari “What is your name” adalah ....",
+        options: { A: "siapa ibumu", B: "siapa namamu", C: "siapa kakakmu" },
+        answer: "B"
+      },
+      {
+        q: "4. Arti dari “Good night” adalah ....",
+        options: { A: "selamat pagi", B: "selamat tinggal", C: "selamat tidur" },
+        answer: "C"
+      },
+      {
+        q: "5. Arti dari “Good afternoon” adalah ....",
+        options: { A: "selamat malam", B: "selamat pagi", C: "selamat siang" },
+        answer: "C"
+      },
+      {
+        q: "6. Di bawah ini penulisan kalimat yang benar adalah ....",
+        options: { A: "My name is Riska", B: "My name is riska", C: "my name is Riska" },
+        answer: "A"
+      },
+      {
+        q: "7. Yusuf: “...”   Malik: “M-a-l-i-k”",
+        options: { A: "hello", B: "spell your name", C: "good bye" },
+        answer: "B"
+      },
+      {
+        q: "8. Alif: “Hi, I am Alif. What is ... name?”  Dafa: “My name is Dafa.”",
+        options: { A: "your", B: "my", C: "you" },
+        answer: "A"
+      },
+      {
+        q: "9. Gambar di atas adalah ....",
+        options: { A: "eraser", B: "pencil", C: "bag" },
+        answer: "A",
+        svg: svgEraserSingle
+      },
+      {
+        q: "10. Gambar di atas adalah ....",
+        options: { A: "bag", B: "book", C: "pencil" },
+        answer: "B",
+        svg: svgBook
+      },
+      {
+        q: "11. “Glue” artinya ....",
+        options: { A: "spidol", B: "penggaris", C: "lem" },
+        answer: "C"
+      },
+      {
+        q: "12. “Colouring Pencil” artinya ....",
+        options: { A: "pulpen", B: "spidol", C: "pensil warna" },
+        answer: "C"
+      },
+      {
+        q: "13. Bahasa Inggrisnya “Tas” adalah ....",
+        options: { A: "pencil case", B: "bag", C: "marker" },
+        answer: "B"
+      },
+      {
+        q: "14. Lengkapilah huruf berikut!   M _ _ K E R",
+        options: { A: "A - R", B: "R - A", C: "R - I" },
+        answer: "A"
+      },
+      {
+        q: "15. Lengkapilah huruf berikut!   R U L _ _",
+        options: { A: "E - R", B: "R - E", C: "A - R" },
+        answer: "A"
+      },
+      {
+        q: "16. Lengkapilah huruf berikut!   C R A Y _ _",
+        options: { A: "N - O", B: "R - N", C: "O - N" },
+        answer: "C"
+      },
+      {
+        q: "17. Lengkapilah huruf berikut!   E I G _ _",
+        options: { A: "I - T", B: "H - T", C: "T - H" },
+        answer: "B"
+      },
+      {
+        q: "18. Arti dari “Two” adalah ....",
+        options: { A: "dua", B: "tiga", C: "empat" },
+        answer: "A"
+      },
+      {
+        q: "19. Urutkanlah bilangan berikut!   One  |  Two  |  ....",
+        options: { A: "three", B: "four", C: "five" },
+        answer: "A"
+      },
+      {
+        q: "20. Urutkanlah bilangan berikut!   Eight  |  Nine  |  ....",
+        options: { A: "ten", B: "eleven", C: "twelve" },
+        answer: "A"
+      },
+      {
+        q: "21. Lengkapilah bilangan berikut!   7  |  ....  |  9",
+        options: { A: "6", B: "8", C: "10" },
+        answer: "B"
+      },
+      {
+        q: "22. Lengkapilah bilangan berikut!   4  |  ....  |  6",
+        options: { A: "3", B: "5", C: "7" },
+        answer: "B"
+      },
+      {
+        q: "23. Lengkapilah bilangan berikut!   6  |  ....  |  8",
+        options: { A: "5", B: "7", C: "9" },
+        answer: "B"
+      },
+      {
+        q: "24. Berapakah jumlah penghapus di atas ini?",
+        options: { A: "three erasers", B: "four erasers", C: "five erasers" },
         answer: "C",
-        img: ""
+        svg: svgFiveErasers
       },
       {
-        q: "3. Rukun Islam yang pertama adalah ....",
-        options: { A: "Salat", B: "Syahadat", C: "Zakat" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "4. Pernyataan “Aku bersaksi bahwa tiada Tuhan selain Allah dan Muhammad utusan Allah” disebut ....",
-        options: { A: "Salat", B: "Syahadat", C: "Zakat" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "5. Rukun Islam yang keempat adalah ....",
-        options: { A: "Puasa", B: "Zakat", C: "Haji" },
+        q: "25. I have ... pencils.",
+        options: { A: "six", B: "seven", C: "eight" },
         answer: "A",
-        img: ""
-      },
-      {
-        q: "6. Kita berpuasa di bulan ....",
-        options: { A: "Ramadan", B: "Syawal", C: "Dzulhijjah" },
-        answer: "A",
-        img: ""
-      },
-      {
-        q: "7. Rukun Islam yang kelima adalah ....",
-        options: { A: "Salat", B: "Puasa", C: "Haji" },
-        answer: "C",
-        img: ""
-      },
-      {
-        q: "8. Apa makna syahadatain?",
-        options: { A: "Mengakui Allah dan rasul-Nya", B: "Belajar agama", C: "Menjaga kebersihan" },
-        answer: "A",
-        img: ""
-      },
-      {
-        q: "9. Najis adalah sesuatu yang ....",
-        options: { A: "suci", B: "bersih", C: "kotor" },
-        answer: "C",
-        img: ""
-      },
-      {
-        q: "10. Contoh najis yang berupa kotoran adalah ....",
-        options: { A: "air", B: "darah", C: "batu" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "11. Hukum najis adalah ....",
-        options: { A: "boleh dibiarkan", B: "harus disucikan", C: "tidak perlu dibersihkan" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "12. Cara menyucikan tanah dari najis adalah ....",
-        options: { A: "dibiarkan saja", B: "dicipratkan air", C: "ditutup kain" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "13. Apa yang dimaksud istinja?",
-        options: { A: "mandi besar", B: "membersihkan kotoran", C: "wudu" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "14. Hukum istinja adalah ....",
-        options: { A: "wajib", B: "sunnah", C: "haram" },
-        answer: "A",
-        img: ""
-      },
-      {
-        q: "15. Alat istinja yang boleh digunakan adalah ....",
-        options: { A: "air, batu, atau tisu", B: "mainan", C: "buku" },
-        answer: "A",
-        img: ""
-      },
-      {
-        q: "16. Saat buang air kecil atau besar, kita harus ....",
-        options: { A: "menjaga kebersihan", B: "bermain", C: "tidur" },
-        answer: "A",
-        img: ""
-      },
-      {
-        q: "17. Apa hikmah istinja?",
-        options: { A: "membuat tubuh sehat", B: "menambah mainan", C: "memperbanyak tidur" },
-        answer: "A",
-        img: ""
-      },
-      {
-        q: "18. Yang tidak termasuk najis yang dimaafkan adalah ....",
-        options: { A: "air liur", B: "keringat", C: "darah yang banyak" },
-        answer: "C",
-        img: ""
-      },
-      {
-        q: "19. Berikut ini yang merupakan rukun Islam, kecuali ....",
-        options: { A: "Salat", B: "Zakat", C: "Membaca Al-Qur'an" },
-        answer: "C",
-        img: ""
-      },
-      {
-        q: "20. Lafal dua kalimat syahadat yang benar adalah ....",
-        options: { A: "Astaghfirullah", B: "Asyhadu alla ilaha illallah", C: "Alhamdulillah" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "21. Syahadat rasul artinya ....",
-        options: { A: "Aku bersaksi bahwa Allah itu Esa", B: "Aku bersaksi bahwa Nabi Muhammad utusan Allah", C: "Aku beriman kepada malaikat" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "22. Apa yang kita lakukan setelah buang air besar?",
-        options: { A: "bermain", B: "mencuci tangan", C: "tidur" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "23. Puasa melatih kita untuk ....",
-        options: { A: "malas", B: "sabar", C: "marah" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "24. Haji adalah rukun Islam yang dilakukan di ....",
-        options: { A: "Masjid", B: "Tanah Suci Makkah", C: "Rumah" },
-        answer: "B",
-        img: ""
-      },
-      {
-        q: "25. Apa yang harus kita lakukan jika melihat teman yang buang air kecil sembarangan?",
-        options: { A: "menegurnya dengan baik", B: "ikut-ikutan", C: "membiarkannya" },
-        answer: "A",
-        img: ""
+        svg: svgNumberSix
       }
     ];
 
@@ -991,7 +998,6 @@
     let sessionId = "";
     let currentIndex = 0;
     let userAnswers = new Array(questions.length).fill(null);
-    let feedbackShownForIndex = new Array(questions.length).fill(false);
     let soundEnabled = true;
     let isSubmitting = false;
 
@@ -1010,7 +1016,7 @@
     ];
 
     // =========================================================================
-    // EFEK SUARA CERIA (WEB AUDIO API - TANPA FILE EKSTERNAL)
+    // EFEK SUARA INTERAKTIF (WEB AUDIO API)
     // =========================================================================
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -1038,12 +1044,10 @@
     }
 
     function playCorrectSound() {
-      // Nada ceria Do-Mi-Sol-Do tinggi
       playTone([523.25, 659.25, 783.99, 1046.50], [0.12, 0.12, 0.12, 0.3], "triangle");
     }
 
     function playWrongSound() {
-      // Nada lembut menyemangati
       playTone([392.00, 349.23], [0.18, 0.28], "sine");
     }
 
@@ -1079,10 +1083,10 @@
         return;
       }
 
-      // Cek apakah siswa sudah pernah menyelesaikan ujian pada sesi perangkat ini
-      const storageKey = `ujian_fiqih_done_${namaInput.toLowerCase()}_${kelasInput.toLowerCase()}`;
+      // Kunci sesi 1x per siswa untuk ujian Bahasa Inggris ini
+      const storageKey = `ujian_bing_done_${namaInput.toLowerCase()}_${kelasInput.toLowerCase()}`;
       if (localStorage.getItem(storageKey)) {
-        alertBox.textContent = "✅ Kamu sudah mengerjakan ujian ini sebelumnya. Satu siswa hanya boleh mengirim 1 kali ya!";
+        alertBox.textContent = "✅ Kamu sudah mengerjakan ujian Bahasa Inggris ini sebelumnya. Satu siswa hanya boleh mengirim 1 kali ya!";
         alertBox.style.display = "block";
         return;
       }
@@ -1090,7 +1094,7 @@
       alertBox.style.display = "none";
       studentName = namaInput;
       studentClass = kelasInput;
-      sessionId = "SESI-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+      sessionId = "BING-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
 
       document.getElementById("greetName").textContent = studentName;
       showScreen("screen-rules");
@@ -1114,19 +1118,23 @@
       document.getElementById("quizAlert").style.display = "none";
       document.getElementById("qCounter").textContent = `Soal ${currentIndex + 1} / ${total}`;
 
-      // Update Progress Bar
       const progressPct = ((currentIndex + 1) / total) * 100;
       document.getElementById("progressFill").style.width = `${progressPct}%`;
 
-      // Teks & Gambar Soal
-      document.getElementById("qText").textContent = item.q;
-      const imgEl = document.getElementById("qImage");
-      if (item.img && item.img.trim() !== "") {
-        imgEl.src = item.img;
-        imgEl.style.display = "inline-block";
+      // Render Gambar / Ilustrasi jika ada pada soal
+      const mediaEl = document.getElementById("qMedia");
+      if (item.svg) {
+        mediaEl.innerHTML = item.svg;
+        mediaEl.style.display = "flex";
+      } else if (item.img) {
+        mediaEl.innerHTML = `<img src="${item.img}" alt="Gambar Soal" style="max-height:160px; border-radius:14px;">`;
+        mediaEl.style.display = "flex";
       } else {
-        imgEl.style.display = "none";
+        mediaEl.innerHTML = "";
+        mediaEl.style.display = "none";
       }
+
+      document.getElementById("qText").textContent = item.q;
 
       // Render Opsi A, B, C
       const container = document.getElementById("optionsContainer");
@@ -1149,7 +1157,6 @@
         container.appendChild(btn);
       });
 
-      // Atur tombol Sebelumnya & Berikutnya/Kirim
       const btnPrev = document.getElementById("btnPrev");
       const btnNext = document.getElementById("btnNext");
 
@@ -1169,7 +1176,6 @@
       userAnswers[currentIndex] = optKey;
       document.getElementById("quizAlert").style.display = "none";
 
-      // Tandai pilihan secara visual
       document.querySelectorAll(".option-btn").forEach(btn => {
         btn.classList.remove("selected");
         if (btn.getAttribute("data-opt") === optKey) {
@@ -1177,7 +1183,6 @@
         }
       });
 
-      // Tampilkan notifikasi interaktif yang menyenangkan
       triggerFeedbackNotification(optKey === questions[currentIndex].answer);
     }
 
@@ -1197,15 +1202,10 @@
         const emojis = ["🌟", "🥳", "🎉", "⭐", "🦁"];
         emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
         title.textContent = correctMessages[Math.floor(Math.random() * correctMessages.length)];
-        sub.textContent = "Teruskan ya, kamu anak yang cerdas!";
+        sub.textContent = "Awesome! Ayo lanjut ke soal berikutnya.";
 
-        // Animasi bintang / confetti
         if (typeof confetti === "function") {
-          confetti({
-            particleCount: 55,
-            spread: 65,
-            origin: { y: 0.6 }
-          });
+          confetti({ particleCount: 55, spread: 65, origin: { y: 0.6 } });
         }
       } else {
         playWrongSound();
@@ -1243,7 +1243,6 @@
         currentIndex++;
         renderQuestion();
       } else {
-        // Periksa apakah ada soal yang terlewat
         const unansweredIdx = userAnswers.findIndex(ans => ans === null);
         if (unansweredIdx !== -1) {
           currentIndex = unansweredIdx;
@@ -1277,20 +1276,19 @@
       let predikat = "";
       let trophy = "🏆";
       if (finalScore >= 90) {
-        predikat = "🌟 Istimewa (Mumtaz)";
+        predikat = "🌟 Istimewa (Excellent)";
         trophy = "🏆";
       } else if (finalScore >= 75) {
-        predikat = "⭐ Sangat Baik";
+        predikat = "⭐ Sangat Baik (Great Job)";
         trophy = "🥇";
       } else if (finalScore >= 60) {
-        predikat = "👍 Baik & Terus Semangat";
+        predikat = "👍 Baik (Good Job)";
         trophy = "🎖️";
       } else {
         predikat = "🌈 Tetap Semangat Belajar";
         trophy = "🌟";
       }
 
-      // Tampilkan ke Halaman Hasil
       document.getElementById("resNama").textContent = studentName;
       document.getElementById("resKelas").textContent = studentClass;
       document.getElementById("resScore").textContent = finalScore;
@@ -1306,16 +1304,14 @@
         confetti({ particleCount: 100, spread: 80, origin: { y: 0.55 } });
       }
 
-      // Kunci sesi agar tidak mengirim ganda
-      const storageKey = `ujian_fiqih_done_${studentName.toLowerCase()}_${studentClass.toLowerCase()}`;
+      const storageKey = `ujian_bing_done_${studentName.toLowerCase()}_${studentClass.toLowerCase()}`;
       localStorage.setItem(storageKey, "true");
 
-      // Kirim data ke Google Apps Script
       const payload = {
         sessionId: sessionId,
         nama: studentName,
         kelas: studentClass,
-        mapel: "Fiqih Kelas 1 SD/MI",
+        mapel: "Bahasa Inggris Kelas 1 MI/SD",
         jumlahSoal: totalQuestions,
         jumlahBenar: correctCount,
         jumlahSalah: wrongCount,
@@ -1350,7 +1346,6 @@
 
     function finishSession() {
       playClickSound();
-      // Reset form untuk siswa berikutnya jika memakai HP/Laptop bergantian
       document.getElementById("inputNama").value = "";
       document.getElementById("inputKelas").value = "";
       userAnswers = new Array(questions.length).fill(null);
