@@ -3,203 +3,211 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ujian Online Bahasa Inggris - Kelas 1 MI/SD</title>
+  <title>Ujian Online Kelas 1 SD/MI - IPAS</title>
+  
+  <!-- Google Fonts: Font bulat ramah anak -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti untuk perayaan jawaban benar & hasil akhir -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
     :root {
       --bg-sky: #E0F4FF;
-      --blue-pastel: #A2D2FF;
-      --blue-dark: #3A86FF;
-      --pink-pastel: #FFAFCC;
-      --pink-dark: #FF5D8F;
-      --yellow-pastel: #FFF3B0;
-      --yellow-bright: #FFD166;
-      --mint-pastel: #B8F2E6;
-      --mint-dark: #06D6A0;
-      --purple-pastel: #CDB4DB;
-      --purple-dark: #8338EC;
+      --bg-card: #FFFFFF;
+      --pastel-blue: #A2D2FF;
+      --pastel-blue-dark: #4EA8DE;
+      --pastel-pink: #FFAFCC;
+      --pastel-pink-dark: #F72585;
+      --pastel-yellow: #FFE66D;
+      --pastel-yellow-dark: #F4A261;
+      --pastel-mint: #B7E4C7;
+      --pastel-mint-dark: #2D6A4F;
+      --pastel-purple: #CDB4DB;
+      --pastel-purple-dark: #7209B7;
       --text-main: #2B2D42;
-      --card-bg: #FFFFFF;
+      --text-muted: #5C677D;
+      --shadow-soft: 0 10px 25px rgba(78, 168, 222, 0.18);
+      --radius-lg: 28px;
+      --radius-md: 20px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     body {
+      margin: 0;
+      padding: 0;
       font-family: 'Nunito', sans-serif;
-      background: linear-gradient(180deg, #CBEBFF 0%, #FDF2F8 50%, #FEF9C3 100%);
+      background: linear-gradient(180deg, #CBE8FF 0%, #F3E8FF 50%, #FFF5D6 100%);
       min-height: 100vh;
       color: var(--text-main);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Dekorasi Kartun Melayang */
-    .bg-deco {
+    h1, h2, h3, .btn-game, .badge-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Dekorasi Latar Belakang Mengambang */
+    .bg-decor {
       position: fixed;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.75;
+      opacity: 0.55;
       animation: floatSlow 6s ease-in-out infinite;
     }
-    .deco-1 { top: 4%; left: 5%; font-size: 2.5rem; }
-    .deco-2 { top: 8%; right: 7%; font-size: 2.8rem; animation-delay: 1.5s; }
-    .deco-3 { bottom: 6%; left: 6%; font-size: 2.6rem; animation-delay: 2.5s; }
-    .deco-4 { bottom: 8%; right: 6%; font-size: 2.5rem; animation-delay: 1s; }
+    .decor-1 { top: 20px; left: 15px; font-size: 42px; }
+    .decor-2 { top: 60px; right: 20px; font-size: 48px; animation-delay: 1.5s; }
+    .decor-3 { bottom: 30px; left: 25px; font-size: 40px; animation-delay: 3s; }
+    .decor-4 { bottom: 40px; right: 25px; font-size: 44px; animation-delay: 2s; }
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-12px) rotate(6deg); }
     }
 
-    /* Tombol Suara Opsional */
-    .sound-toggle {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 50;
-      background: #FFFFFF;
-      border: 3px solid var(--yellow-bright);
-      border-radius: 50px;
+    /* Kontainer Utama Responsif Mobile-First */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Top Bar Kontrol Suara & Info */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
       padding: 8px 14px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .mapel-pill {
+      background: var(--pastel-purple);
+      color: #3C096C;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 14px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    /* Kontainer Utama Responsif */
-    .app-container {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 620px;
-      background: var(--card-bg);
-      border-radius: 32px;
-      border: 5px solid var(--blue-pastel);
-      box-shadow: 0 14px 35px rgba(58, 134, 255, 0.16);
-      padding: 26px 22px;
-      transition: all 0.3s ease;
+    .sound-btn {
+      background: var(--pastel-yellow);
+      border: 3px solid #FFD166;
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #5F370E;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s;
     }
+    .sound-btn:active { transform: scale(0.94); }
 
-    .screen {
-      display: none;
+    /* Kartu Utama */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 4px solid #FFFFFF;
       animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .screen.active {
-      display: block;
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: scale(0.92) translateY(15px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    h1, h2, h3 {
-      font-family: 'Fredoka', sans-serif;
-      letter-spacing: 0.4px;
-    }
+    .hidden { display: none !important; }
 
-    .subject-badge {
-      display: inline-block;
-      background: var(--yellow-pastel);
-      border: 2px solid var(--yellow-bright);
-      color: #8D5B00;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 6px 16px;
-      border-radius: 50px;
-      margin-bottom: 12px;
-    }
-
-    /* Ilustrasi Anak Sekolah Ceria */
+    /* ================= HALAMAN 1: LOGIN ================= */
     .hero-illustration {
-      width: 150px;
-      height: 150px;
-      margin: 0 auto 14px;
-      background: linear-gradient(135deg, var(--pink-pastel), var(--yellow-pastel));
-      border-radius: 50%;
       display: flex;
-      align-items: center;
       justify-content: center;
-      border: 5px solid #FFFFFF;
-      box-shadow: 0 8px 20px rgba(255, 93, 143, 0.25);
-    }
-    .hero-illustration svg {
-      width: 112px;
-      height: 112px;
+      margin-bottom: 10px;
     }
 
-    .title-welcome {
+    .login-title {
       text-align: center;
-      font-size: 1.75rem;
+      font-size: 26px;
       line-height: 1.25;
-      color: var(--blue-dark);
-      margin-bottom: 6px;
-      text-shadow: 1px 2px 0px #E0F4FF;
+      color: #1D3557;
+      margin: 8px 0 6px;
+      text-shadow: 2px 2px 0px #E0F4FF;
     }
 
-    .subtitle-welcome {
+    .login-subtitle {
       text-align: center;
-      font-size: 1.05rem;
-      color: #5C677D;
-      margin-bottom: 22px;
+      font-size: 16px;
+      color: var(--text-muted);
+      margin: 0 0 20px;
       font-weight: 700;
     }
 
     .form-group {
-      margin-bottom: 18px;
-    }
-    .form-group label {
-      display: block;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: var(--text-main);
-    }
-    .form-control {
-      width: 100%;
-      padding: 15px 18px;
-      font-size: 1.15rem;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      border: 3px solid var(--purple-pastel);
-      border-radius: 20px;
-      background: #FAF8FF;
-      color: var(--text-main);
-      outline: none;
-      transition: 0.2s;
-    }
-    .form-control:focus {
-      border-color: var(--purple-dark);
-      background: #FFFFFF;
-      box-shadow: 0 0 0 4px rgba(131, 56, 236, 0.15);
+      margin-bottom: 16px;
     }
 
-    .btn-big {
+    .form-label {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #1D3557;
+    }
+
+    .form-input {
       width: 100%;
-      padding: 17px 24px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
+      padding: 16px 18px;
+      font-size: 18px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      border: 3px solid var(--pastel-blue);
+      border-radius: var(--radius-md);
+      background: #F8FCFF;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--pastel-purple-dark);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 5px rgba(205, 180, 219, 0.35);
+    }
+
+    /* Tombol Gaya Game 3D */
+    .btn-game {
+      width: 100%;
+      padding: 18px 24px;
+      font-size: 21px;
       font-weight: 700;
       border: none;
       border-radius: 24px;
@@ -208,831 +216,939 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      margin-top: 8px;
+      transition: transform 0.12s, box-shadow 0.12s;
+      letter-spacing: 0.5px;
     }
-    .btn-big:active {
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4CC9F0 0%, #4361EE 100%);
+      color: white;
+      box-shadow: 0 7px 0 #2B3A99, 0 12px 20px rgba(67, 97, 238, 0.3);
+    }
+    .btn-primary:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #2B3A99;
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #52B788 0%, #2D6A4F 100%);
+      color: white;
+      box-shadow: 0 7px 0 #1B4332, 0 12px 20px rgba(45, 106, 79, 0.3);
+    }
+    .btn-success:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #1B4332;
+    }
+
+    .btn-warning {
+      background: linear-gradient(180deg, #FFD166 0%, #F4A261 100%);
+      color: #4A2500;
+      box-shadow: 0 6px 0 #C87932;
+    }
+    .btn-warning:active {
       transform: translateY(4px);
+      box-shadow: 0 2px 0 #C87932;
     }
 
-    .btn-start {
-      background: linear-gradient(180deg, #38E59D 0%, #06D6A0 100%);
-      color: #FFFFFF;
-      box-shadow: 0 7px 0 #059669, 0 12px 20px rgba(6, 214, 160, 0.3);
-      text-shadow: 0 2px 2px rgba(0,0,0,0.15);
+    .btn-secondary {
+      background: #E9ECEF;
+      color: #495057;
+      box-shadow: 0 6px 0 #ADB5BD;
+    }
+    .btn-secondary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #ADB5BD;
+    }
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    .btn-pink {
-      background: linear-gradient(180deg, #FF85A1 0%, #FF5D8F 100%);
-      color: #FFFFFF;
-      box-shadow: 0 7px 0 #D9386A, 0 12px 20px rgba(255, 93, 143, 0.3);
+    /* ================= HALAMAN 2: PETUNJUK ================= */
+    .guide-header {
+      text-align: center;
+      background: var(--pastel-yellow);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      border: 3px dashed #F4A261;
     }
 
-    /* Halaman Petunjuk */
-    .rules-box {
-      background: #F4F9FF;
-      border: 3px dashed var(--blue-pastel);
-      border-radius: 24px;
-      padding: 18px;
-      margin: 16px 0 22px;
+    .guide-header h2 {
+      margin: 0;
+      font-size: 23px;
+      color: #5F370E;
     }
-    .rule-item {
+
+    .guide-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-item {
       display: flex;
       align-items: center;
       gap: 14px;
-      background: #FFFFFF;
-      padding: 12px 14px;
+      padding: 14px 16px;
       border-radius: 18px;
-      margin-bottom: 10px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
-      font-size: 1.08rem;
+      font-size: 17px;
       font-weight: 700;
     }
-    .rule-item:last-child {
-      margin-bottom: 0;
-    }
-    .rule-num {
-      min-width: 38px;
+
+    .guide-num {
+      width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: var(--yellow-bright);
-      color: #5A3800;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #FFFFFF;
     }
 
-    /* Header Soal & Progress Bar */
-    .quiz-header {
+    .g-1 { background: #E0F4FF; color: #005F99; }
+    .g-2 { background: #FFE5EC; color: #A4133C; }
+    .g-3 { background: #D8F3DC; color: #1B4332; }
+    .g-4 { background: #FFF3B0; color: #7F4F24; }
+    .g-5 { background: #F3D5FF; color: #5A189A; }
+
+    /* ================= HALAMAN 3: SOAL UJIAN ================= */
+    .progress-wrapper {
+      margin-bottom: 18px;
+    }
+
+    .progress-info {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-    .q-counter {
-      background: var(--purple-pastel);
-      color: #3C096C;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.05rem;
-      padding: 7px 14px;
-      border-radius: 50px;
-      font-weight: 700;
-    }
-    .student-tag {
-      background: var(--pink-pastel);
-      color: #6B0F2B;
-      font-size: 0.92rem;
-      padding: 7px 14px;
-      border-radius: 50px;
+      margin-bottom: 8px;
       font-weight: 800;
-      max-width: 55%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 16px;
+    }
+
+    .soal-badge {
+      background: var(--pastel-pink);
+      color: #590D22;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .student-tag {
+      color: #1D3557;
+      font-size: 14px;
+      background: #E0F4FF;
+      padding: 6px 12px;
+      border-radius: 50px;
     }
 
     .progress-track {
       width: 100%;
-      height: 18px;
-      background: #EDF2F7;
+      height: 16px;
+      background: #E9ECEF;
       border-radius: 50px;
       overflow: hidden;
-      border: 2px solid var(--blue-pastel);
-      margin-bottom: 20px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 4%;
-      background: linear-gradient(90deg, #FFD166, #06D6A0, #3A86FF);
-      border-radius: 50px;
-      transition: width 0.4s ease;
+      border: 2px solid #FFFFFF;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.08);
     }
 
-    /* Kotak Soal & Wadah Gambar */
-    .question-card {
-      background: #FFFDF5;
-      border: 3px solid var(--yellow-bright);
-      border-radius: 24px;
-      padding: 20px 18px;
-      margin-bottom: 18px;
-      text-align: center;
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FFAFCC, #A2D2FF, #B7E4C7);
+      border-radius: 50px;
+      transition: width 0.35s ease;
     }
-    .question-media {
-      margin: 0 auto 14px;
-      display: none;
+
+    .question-box {
+      background: #F8FBFF;
+      border: 3px solid #D0E8FF;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 20px;
+      line-height: 1.45;
+      font-weight: 800;
+      color: #1D3557;
+      margin: 0;
+    }
+
+    .question-image-container {
+      margin-top: 14px;
+      display: flex;
       justify-content: center;
       align-items: center;
       background: #FFFFFF;
-      border-radius: 20px;
-      padding: 12px 16px;
-      border: 3px solid var(--blue-pastel);
-      box-shadow: 0 4px 12px rgba(58, 134, 255, 0.1);
-      max-width: 100%;
-    }
-    .question-text {
-      font-size: 1.32rem;
-      line-height: 1.45;
-      font-weight: 800;
-      color: var(--text-main);
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px dashed #A2D2FF;
     }
 
-    /* Pilihan Jawaban A, B, C Besar */
-    .options-list {
+    /* Pilihan Jawaban Besar A, B, C */
+    .options-grid {
       display: flex;
       flex-direction: column;
       gap: 14px;
       margin-bottom: 22px;
     }
 
-    .option-btn {
+    .option-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      width: 100%;
-      text-align: left;
       padding: 14px 16px;
       border-radius: 22px;
-      border: 3px solid transparent;
+      border: 4px solid transparent;
       cursor: pointer;
-      font-family: 'Nunito', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text-main);
       transition: all 0.18s ease;
-      position: relative;
+      text-align: left;
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
     }
 
-    .option-btn[data-opt="A"] {
-      background: #E8F4FF;
-      border-color: #90CAF9;
-      box-shadow: 0 5px 0 #90CAF9;
-    }
-    .option-btn[data-opt="B"] {
-      background: #FFF0F6;
-      border-color: #F48FB1;
-      box-shadow: 0 5px 0 #F48FB1;
-    }
-    .option-btn[data-opt="C"] {
-      background: #E8FBF5;
-      border-color: #80CBC4;
-      box-shadow: 0 5px 0 #80CBC4;
+    .option-card:active {
+      transform: scale(0.98);
     }
 
-    .option-letter {
-      min-width: 46px;
+    /* Warna kotak pilihan berbeda & cerah */
+    .opt-a { background: #E3F2FD; border-color: #90CAF9; color: #0D47A1; }
+    .opt-b { background: #FCE4EC; border-color: #F48FB1; color: #880E4F; }
+    .opt-c { background: #E8F5E9; border-color: #A5D6A7; color: #1B5E20; }
+
+    .opt-letter {
+      width: 46px;
       height: 46px;
       border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.4rem;
+      font-size: 22px;
       font-weight: 700;
       color: #FFFFFF;
       flex-shrink: 0;
     }
-    .option-btn[data-opt="A"] .option-letter { background: #3A86FF; }
-    .option-btn[data-opt="B"] .option-letter { background: #FF5D8F; }
-    .option-btn[data-opt="C"] .option-letter { background: #06D6A0; }
 
-    .option-btn.selected {
-      transform: translateY(2px);
+    .opt-a .opt-letter { background: #2196F3; }
+    .opt-b .opt-letter { background: #E91E63; }
+    .opt-c .opt-letter { background: #4CAF50; }
+
+    .opt-content {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    /* Tanda Visual Jelas Saat Dipilih */
+    .option-card.selected {
+      transform: scale(1.02);
       border-width: 4px;
-      border-color: #FF9F1C !important;
-      background: #FFF8D6 !important;
-      box-shadow: 0 4px 0 #FF9F1C, 0 0 0 4px rgba(255, 209, 102, 0.45) !important;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
     }
-    .option-btn.selected::after {
-      content: "✔";
-      position: absolute;
-      right: 16px;
-      background: #FF9F1C;
-      color: #FFFFFF;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
+    .opt-a.selected { background: #BBDEFB; border-color: #1565C0; }
+    .opt-b.selected { background: #F8BBD0; border-color: #AD1457; }
+    .opt-c.selected { background: #C8E6C9; border-color: #2E7D32; }
+
+    .opt-check {
+      font-size: 24px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .option-card.selected .opt-check {
+      opacity: 1;
     }
 
-    /* Navigasi Sebelumnya & Berikutnya */
+    /* Navigasi Soal */
     .nav-buttons {
       display: grid;
       grid-template-columns: 1fr 1.3fr;
       gap: 12px;
     }
-    .btn-nav {
-      padding: 15px 14px;
-      border: none;
-      border-radius: 20px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-prev {
-      background: #E2E8F0;
-      color: #475569;
-      box-shadow: 0 5px 0 #CBD5E1;
-    }
-    .btn-prev:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .btn-next {
-      background: linear-gradient(180deg, #60A5FA 0%, #3A86FF 100%);
-      color: #FFFFFF;
-      box-shadow: 0 5px 0 #1D4ED8;
-    }
-    .btn-finish {
-      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
-      color: #FFFFFF;
-      box-shadow: 0 5px 0 #B45309;
-    }
 
-    /* Modal Notifikasi Jawaban Benar / Salah */
+    /* ================= POPUP NOTIFIKASI INTERAKTIF ================= */
     .feedback-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(43, 45, 66, 0.55);
+      background: rgba(29, 53, 87, 0.55);
       backdrop-filter: blur(4px);
-      z-index: 100;
-      display: none;
+      z-index: 999;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      animation: fadeIn 0.2s ease;
     }
-    .feedback-overlay.show {
-      display: flex;
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
-    .feedback-card {
+
+    .feedback-modal {
       background: #FFFFFF;
       border-radius: 32px;
-      padding: 28px 24px;
-      max-width: 380px;
+      padding: 28px 22px;
+      max-width: 400px;
       width: 100%;
       text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
       animation: bouncePop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      border: 6px solid var(--mint-dark);
+      border: 6px solid #FFE66D;
     }
-    .feedback-card.encourage {
-      border-color: var(--purple-pastel);
+
+    .feedback-modal.is-correct {
+      border-color: #52B788;
+      background: linear-gradient(180deg, #F0FFF4 0%, #FFFFFF 100%);
     }
-    .feedback-emoji {
-      font-size: 4.5rem;
-      margin-bottom: 8px;
-      display: inline-block;
-      animation: wiggle 0.8s ease infinite;
-    }
-    .feedback-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.65rem;
-      margin-bottom: 8px;
-      color: #059669;
-    }
-    .feedback-card.encourage .feedback-title {
-      color: #7C3AED;
-    }
-    .feedback-sub {
-      font-size: 1.05rem;
-      color: #4B5563;
-      font-weight: 700;
-      margin-bottom: 18px;
+
+    .feedback-modal.is-encourage {
+      border-color: #FFAFCC;
+      background: linear-gradient(180deg, #FFF0F6 0%, #FFFFFF 100%);
     }
 
     @keyframes bouncePop {
-      0% { transform: scale(0.6); opacity: 0; }
-      70% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); }
-    }
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(6deg); }
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Halaman Hasil Ujian */
-    .result-trophy {
-      font-size: 5rem;
-      text-align: center;
-      animation: wiggle 1.2s ease-in-out infinite;
-      margin-bottom: 6px;
+    .feedback-avatar {
+      font-size: 76px;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: wiggle 1s ease infinite;
     }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .feedback-title {
+      font-size: 25px;
+      margin: 6px 0 8px;
+      color: #1D3557;
+    }
+
+    .feedback-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+      font-weight: 700;
+    }
+
+    /* ================= HALAMAN 4: HASIL UJIAN ================= */
+    .result-trophy {
+      text-align: center;
+      font-size: 84px;
+      line-height: 1;
+      margin-bottom: 8px;
+      animation: pulseTrophy 1.5s infinite;
+    }
+
+    @keyframes pulseTrophy {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .result-congrats {
+      text-align: center;
+      font-size: 25px;
+      color: #1D3557;
+      margin: 0 0 4px;
+    }
+
+    .result-student-name {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: #7209B7;
+      margin: 0 0 18px;
+    }
+
     .score-circle {
       width: 145px;
       height: 145px;
-      margin: 14px auto;
       border-radius: 50%;
-      background: linear-gradient(135deg, #FFD166, #FF9F1C);
-      border: 6px solid #FFF3B0;
-      box-shadow: 0 10px 25px rgba(255, 159, 28, 0.35);
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, #FFE66D 0%, #FFAFCC 100%);
+      border: 6px solid #FFFFFF;
+      box-shadow: 0 10px 25px rgba(247, 37, 133, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #FFFFFF;
     }
-    .score-circle span {
-      font-size: 0.9rem;
+
+    .score-label {
+      font-size: 14px;
       font-weight: 800;
+      color: #590D22;
       text-transform: uppercase;
     }
-    .score-circle strong {
+
+    .score-number {
       font-family: 'Fredoka', sans-serif;
-      font-size: 3.1rem;
+      font-size: 48px;
+      font-weight: 700;
+      color: #1D3557;
       line-height: 1;
     }
+
     .predikat-badge {
-      display: inline-block;
-      background: var(--mint-pastel);
-      color: #065F46;
-      border: 3px solid var(--mint-dark);
+      text-align: center;
+      background: #D8F3DC;
+      color: #1B4332;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
-      padding: 8px 22px;
+      font-size: 20px;
+      padding: 10px 18px;
       border-radius: 50px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      border: 3px solid #95D5B2;
     }
+
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
+
     .stat-box {
       padding: 14px;
       border-radius: 20px;
       text-align: center;
-      font-weight: 800;
     }
+
     .stat-correct {
-      background: #DCFCE7;
-      color: #166534;
-      border: 2px solid #86EFAC;
+      background: #E8F5E9;
+      border: 3px solid #A5D6A7;
+      color: #1B5E20;
     }
+
     .stat-wrong {
-      background: #FCE7F3;
-      color: #9D174D;
-      border: 2px solid #F9A8D4;
+      background: #FFF3E0;
+      border: 3px solid #FFCC80;
+      color: #E65100;
     }
-    .stat-box div {
+
+    .stat-val {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.8rem;
-    }
-    .sync-status {
-      text-align: center;
-      font-size: 0.95rem;
+      font-size: 30px;
       font-weight: 700;
-      padding: 10px;
-      border-radius: 14px;
-      background: #F1F5F9;
-      margin-bottom: 14px;
-      color: #334155;
+      display: block;
     }
 
-    .toast-alert {
-      background: #FEF3C7;
-      border: 2px solid #F59E0B;
-      color: #92400E;
-      padding: 10px 14px;
-      border-radius: 16px;
-      text-align: center;
+    .stat-lbl {
+      font-size: 15px;
       font-weight: 800;
-      margin-bottom: 14px;
-      display: none;
     }
 
-    @media (max-width: 480px) {
-      .app-container {
-        padding: 20px 16px;
-        border-radius: 26px;
-      }
-      .title-welcome { font-size: 1.48rem; }
-      .question-text { font-size: 1.2rem; }
-      .option-btn { font-size: 1.1rem; padding: 12px 14px; }
+    .save-status {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background: #E0F4FF;
+      color: #005F99;
+    }
+
+    @media (max-width: 400px) {
+      .login-title { font-size: 22px; }
+      .question-text { font-size: 18px; }
+      .opt-content { font-size: 17px; }
+      .btn-game { font-size: 18px; padding: 15px 18px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Dekorasi Kartun Melayang -->
-  <div class="bg-deco deco-1">🌈</div>
-  <div class="bg-deco deco-2">⭐</div>
-  <div class="bg-deco deco-3">✏️</div>
-  <div class="bg-deco deco-4">📚</div>
-
-  <!-- Tombol Suara Opsional -->
-  <button class="sound-toggle" id="soundBtn" onclick="toggleSound()">
-    <span id="soundIcon">🔊</span> <span id="soundLabel">Suara Aktif</span>
-  </button>
+  <!-- Dekorasi Kartun Mengambang -->
+  <div class="bg-decor decor-1">🌈</div>
+  <div class="bg-decor decor-2">⭐</div>
+  <div class="bg-decor decor-3">✏️</div>
+  <div class="bg-decor decor-4">📚</div>
 
   <div class="app-container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="mapel-pill">📘 IPAS Kelas 1 SD</div>
+      <button type="button" class="sound-btn" id="btnToggleSound" onclick="toggleSound()">
+        <span id="soundIcon">🔊</span> <span id="soundText">Suara Aktif</span>
+      </button>
+    </div>
 
     <!-- ==================== 1. HALAMAN LOGIN ==================== -->
-    <div id="screen-login" class="screen active">
-      <div style="text-align: center;">
-        <span class="subject-badge">🇬🇧 Bahasa Inggris • Kelas 1 MI/SD</span>
-      </div>
-
-      <!-- Ilustrasi Kartun Anak Sekolah Ceria (SVG) -->
+    <section id="pageLogin" class="card">
       <div class="hero-illustration">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="52" fill="#E0F4FF"/>
-          <!-- Rambut / Kerudung Ceria -->
-          <path d="M32 58 C32 24, 88 24, 88 58 L88 86 L32 86 Z" fill="#FF85A1"/>
-          <!-- Wajah -->
-          <circle cx="60" cy="60" r="22" fill="#FFD6BA"/>
-          <!-- Pipi merona -->
-          <circle cx="47" cy="64" r="3.8" fill="#FF5D8F" opacity="0.65"/>
-          <circle cx="73" cy="64" r="3.8" fill="#FF5D8F" opacity="0.65"/>
-          <!-- Mata berbinar -->
-          <circle cx="52" cy="56" r="3.3" fill="#2B2D42"/>
-          <circle cx="53" cy="55" r="1.2" fill="#FFFFFF"/>
-          <circle cx="68" cy="56" r="3.3" fill="#2B2D42"/>
-          <circle cx="69" cy="55" r="1.2" fill="#FFFFFF"/>
-          <!-- Senyum lebar -->
-          <path d="M52 66 Q60 74 68 66" stroke="#D9386A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <!-- Baju Sekolah -->
-          <path d="M34 106 C34 86, 86 86, 86 106 Z" fill="#06D6A0"/>
-          <polygon points="60,86 52,96 60,93 68,96" fill="#FFFFFF"/>
-          <!-- Bintang & Buku kecil -->
-          <text x="12" y="34" font-size="16">⭐</text>
-          <text x="90" y="36" font-size="15">📚</text>
+        <!-- Ilustrasi Kartun Anak Sekolah Ceria (SVG 3D Style) -->
+        <svg width="150" height="135" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="95" r="75" fill="#FFE66D" opacity="0.45"/>
+          <!-- Badan Seragam Merah Putih -->
+          <path d="M55 165C55 135 75 122 100 122C125 122 145 135 145 165H55Z" fill="#EF233C"/>
+          <path d="M78 122L100 144L122 122H78Z" fill="#FFFFFF"/>
+          <!-- Tali Tas -->
+          <rect x="68" y="126" width="10" height="39" rx="5" fill="#4361EE"/>
+          <rect x="122" y="126" width="10" height="39" rx="5" fill="#4361EE"/>
+          <!-- Kepala -->
+          <circle cx="100" cy="78" r="42" fill="#FFCCB3"/>
+          <!-- Rambut -->
+          <path d="M58 75C58 45 78 30 100 30C122 30 142 45 142 75C135 58 118 52 100 52C82 52 65 58 58 75Z" fill="#3D2C2E"/>
+          <!-- Mata Ceria -->
+          <circle cx="85" cy="78" r="5" fill="#2B2D42"/>
+          <circle cx="87" cy="76" r="1.8" fill="#FFFFFF"/>
+          <circle cx="115" cy="78" r="5" fill="#2B2D42"/>
+          <circle cx="117" cy="76" r="1.8" fill="#FFFFFF"/>
+          <!-- Pipi Merona -->
+          <ellipse cx="76" cy="88" rx="6" ry="4" fill="#FF8FA3" opacity="0.7"/>
+          <ellipse cx="124" cy="88" rx="6" ry="4" fill="#FF8FA3" opacity="0.7"/>
+          <!-- Senyum Lebar -->
+          <path d="M88 92C92 101 108 101 112 92" stroke="#D90429" stroke-width="4" stroke-linecap="round"/>
+          <!-- Bintang Dekorasi -->
+          <text x="22" y="55" font-size="26">⭐</text>
+          <text x="152" y="50" font-size="24">🚀</text>
         </svg>
       </div>
 
-      <h1 class="title-welcome">SELAMAT DATANG DI UJIAN ONLINE</h1>
-      <p class="subtitle-welcome">MI Mathla'ul Anwar Buaranjati • Ayo isi nama dan kelasmu dulu! 🌟</p>
+      <h1 class="login-title">SELAMAT DATANG DI<br>UJIAN ONLINE</h1>
+      <p class="login-subtitle">Latihan Ulangan Semester 1 • IPAS Kelas 1</p>
 
-      <div id="loginAlert" class="toast-alert"></div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="studentName">🧒 Nama Lengkap Siswa</label>
+          <input type="text" id="studentName" class="form-input" placeholder="Ketik namamu di sini..." required autocomplete="off" />
+        </div>
 
-      <div class="form-group">
-        <label for="inputNama">🧒 Nama Lengkap Siswa</label>
-        <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Alif Pratama" autocomplete="off" />
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="studentClass">🏫 Kelas</label>
+          <input type="text" id="studentClass" class="form-input" placeholder="Contoh: 1A atau 1B" required autocomplete="off" />
+        </div>
 
-      <div class="form-group">
-        <label for="inputKelas">🏫 Kelas</label>
-        <input type="text" id="inputKelas" class="form-control" placeholder="Contoh: 1A atau I/Ganjil" autocomplete="off" />
-      </div>
-
-      <button class="btn-big btn-start" onclick="goToInstructions()">
-        🚀 MULAI UJIAN
-      </button>
-    </div>
+        <button type="submit" class="btn-game btn-primary">
+          <span>🚀</span> MULAI UJIAN
+        </button>
+      </form>
+    </section>
 
     <!-- ==================== 2. HALAMAN PETUNJUK ==================== -->
-    <div id="screen-rules" class="screen">
-      <div style="text-align: center;">
-        <span class="subject-badge">📋 Petunjuk Pengerjaan</span>
-        <h2 class="title-welcome" style="font-size: 1.55rem;">Hello, <span id="greetName" style="color:#FF5D8F;">Anak Hebat</span>! 👋</h2>
-        <p class="subtitle-welcome" style="margin-bottom: 10px;">Baca petunjuknya sebelum mulai mengerjakan ya:</p>
+    <section id="pageGuide" class="card hidden">
+      <div class="guide-header">
+        <h2>📋 PETUNJUK PENGERJAAN</h2>
       </div>
 
-      <div class="rules-box">
-        <div class="rule-item">
-          <div class="rule-num">1</div>
-          <div>Bacalah soal dengan teliti.</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num" style="background:#FFAFCC; color:#6B0F2B;">2</div>
-          <div>Pilih satu jawaban yang paling benar.</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num" style="background:#A2D2FF; color:#0B3954;">3</div>
-          <div>Tekan tombol berikutnya untuk melanjutkan.</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num" style="background:#B8F2E6; color:#065F46;">4</div>
-          <div>Periksa kembali jawaban sebelum dikirim.</div>
-        </div>
-        <div class="rule-item">
-          <div class="rule-num" style="background:#CDB4DB; color:#3C096C;">5</div>
-          <div>Kerjakan dengan jujur dan percaya diri.</div>
-        </div>
-      </div>
+      <ul class="guide-list">
+        <li class="guide-item g-1">
+          <span class="guide-num">1</span>
+          <span>Bacalah soal dengan teliti.</span>
+        </li>
+        <li class="guide-item g-2">
+          <span class="guide-num">2</span>
+          <span>Pilih satu jawaban yang paling benar.</span>
+        </li>
+        <li class="guide-item g-3">
+          <span class="guide-num">3</span>
+          <span>Tekan tombol berikutnya untuk melanjutkan.</span>
+        </li>
+        <li class="guide-item g-4">
+          <span class="guide-num">4</span>
+          <span>Periksa kembali jawaban sebelum dikirim.</span>
+        </li>
+        <li class="guide-item g-5">
+          <span class="guide-num">5</span>
+          <span>Kerjakan dengan jujur dan percaya diri.</span>
+        </li>
+      </ul>
 
-      <button class="btn-big btn-pink" onclick="startQuiz()">
-        🎯 MULAI MENGERJAKAN
+      <button type="button" class="btn-game btn-success" onclick="startQuiz()">
+        <span>✨</span> MULAI MENGERJAKAN
       </button>
-    </div>
+    </section>
 
     <!-- ==================== 3. HALAMAN SOAL ==================== -->
-    <div id="screen-quiz" class="screen">
-      <div class="quiz-header">
-        <div class="q-counter" id="qCounter">Soal 1 / 25</div>
-        <div class="student-tag" id="studentBadge">🧒 Siswa</div>
+    <section id="pageQuiz" class="card hidden">
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span class="soal-badge" id="questionCounter">Soal 1 dari 30</span>
+          <span class="student-tag" id="displayStudentTag">Siswa</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
       </div>
 
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
+      <div class="question-box">
+        <p class="question-text" id="questionText">Memuat soal...</p>
+        <div id="questionImage" class="question-image-container hidden"></div>
       </div>
 
-      <div id="quizAlert" class="toast-alert">Pilih salah satu jawaban A, B, atau C dulu ya! 😊</div>
-
-      <div class="question-card">
-        <div id="qMedia" class="question-media"></div>
-        <div class="question-text" id="qText">Memuat soal...</div>
+      <div class="options-grid" id="optionsContainer">
+        <!-- Pilihan A, B, C dirender otomatis via JS -->
       </div>
-
-      <div class="options-list" id="optionsContainer"></div>
 
       <div class="nav-buttons">
-        <button class="btn-nav btn-prev" id="btnPrev" onclick="prevQuestion()">
+        <button type="button" class="btn-game btn-secondary" id="btnPrev" onclick="prevQuestion()">
           ⬅️ SEBELUMNYA
         </button>
-        <button class="btn-nav btn-next" id="btnNext" onclick="nextQuestion()">
+        <button type="button" class="btn-game btn-primary" id="btnNext" onclick="nextQuestion()">
           BERIKUTNYA ➡️
         </button>
       </div>
-    </div>
+    </section>
 
     <!-- ==================== 4. HALAMAN HASIL UJIAN ==================== -->
-    <div id="screen-result" class="screen">
+    <section id="pageResult" class="card hidden">
       <div class="result-trophy" id="resultTrophy">🏆</div>
-      <h2 class="title-welcome" style="font-size: 1.65rem;">SELAMAT! KAMU HEBAT! 🎉</h2>
-      <p class="subtitle-welcome" style="margin-bottom: 6px;">Kamu telah menyelesaikan ujian Bahasa Inggris dengan baik.</p>
-
-      <div style="text-align:center; font-size:1.15rem; font-weight:800; color:#3A86FF;">
-        Nama: <span id="resNama">-</span> (<span id="resKelas">-</span>)
-      </div>
+      <h2 class="result-congrats">Selamat! Ujian Selesai! 🎉</h2>
+      <p class="result-student-name" id="resStudentInfo">Nama Siswa - Kelas</p>
 
       <div class="score-circle">
-        <span>Nilai Akhir</span>
-        <strong id="resScore">100</strong>
+        <span class="score-label">Nilai Akhir</span>
+        <span class="score-number" id="resScore">100</span>
       </div>
 
-      <div style="text-align: center;">
-        <div class="predikat-badge" id="resPredikat">🌟 Sangat Baik (Excellent)</div>
-      </div>
+      <div class="predikat-badge" id="resPredikat">🌟 Sangat Baik (Bintang 5)</div>
 
       <div class="stats-grid">
         <div class="stat-box stat-correct">
-          ✅ Jawaban Benar
-          <div id="resCorrect">0</div>
+          <span class="stat-val" id="resCorrect">0</span>
+          <span class="stat-lbl">✅ Jawaban Benar</span>
         </div>
         <div class="stat-box stat-wrong">
-          💡 Jawaban Salah
-          <div id="resWrong">0</div>
+          <span class="stat-val" id="resWrong">0</span>
+          <span class="stat-lbl">💡 Jawaban Salah</span>
         </div>
       </div>
 
-      <div class="sync-status" id="syncStatus">
+      <div class="save-status" id="saveStatus">
         ⏳ Sedang menyimpan nilai ke buku nilai guru...
       </div>
 
-      <button class="btn-big btn-start" onclick="finishSession()">
-        🏠 SELESAI
+      <button type="button" class="btn-game btn-warning" onclick="finishExam()">
+        <span>🏠</span> SELESAI
       </button>
-    </div>
-
+    </section>
   </div>
 
-  <!-- ==================== MODAL NOTIFIKASI BENAR / SALAH ==================== -->
-  <div class="feedback-overlay" id="feedbackModal">
-    <div class="feedback-card" id="feedbackCard">
-      <div class="feedback-emoji" id="fbEmoji">🌟</div>
-      <h3 class="feedback-title" id="fbTitle">Wah, hebat sekali!</h3>
-      <p class="feedback-sub" id="fbSub">Jawabanmu tepat! Ayo lanjut ke soal berikutnya.</p>
-      <button class="btn-big btn-start" style="padding:13px 20px; font-size:1.15rem;" onclick="closeFeedbackAndProceed()">
-        LANJUT 👍
+  <!-- ==================== POPUP NOTIFIKASI BENAR / SALAH ==================== -->
+  <div id="feedbackOverlay" class="feedback-overlay hidden" onclick="closeFeedback()">
+    <div id="feedbackModal" class="feedback-modal" onclick="event.stopPropagation()">
+      <div id="fbAvatar" class="feedback-avatar">🦁</div>
+      <h3 id="fbTitle" class="feedback-title">Wah, hebat sekali!</h3>
+      <p id="fbDesc" class="feedback-desc">Ayo lanjut ke soal berikutnya!</p>
+      <button type="button" class="btn-game btn-primary" onclick="closeFeedback()">
+        Lanjut 👍
       </button>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // KONFIGURASI URL GOOGLE APPS SCRIPT (GANTI DENGAN URL WEB APP ANDA)
-    // =========================================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6BcblRQLO1cVdg7UUZ5kyx7eihNKnEqvyktwxAdBe30nr79JC3KUxJ6DMq_YPUDut/exec";
+    /**
+     * ====================================================================
+     * KONFIGURASI URL GOOGLE APPS SCRIPT
+     * Ganti teks di bawah ini dengan URL Web App dari Google Apps Script Anda!
+     * ====================================================================
+     */
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxc1gdTR_y8nXEoVDaZgBX-hys5bCqJaX4ZvxAjoOCtZxcXVykSKRFRAkshPD4dp82Y/exec";
 
-    // =========================================================================
-    // ILUSTRASI SVG UNTUK SOAL BERGAMBAR (NO. 9, 10, 24, 25)
-    // =========================================================================
-    const svgEraserSingle = `
-      <svg width="160" height="90" viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
-        <g transform="rotate(-12 80 45)">
-          <rect x="25" y="24" width="110" height="44" rx="10" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-          <rect x="52" y="24" width="60" height="44" fill="#A2D2FF" stroke="#2B2D42" stroke-width="3.5"/>
-          <line x1="32" y1="34" x2="46" y2="34" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
-        </g>
-      </svg>`;
-
-    const svgBook = `
-      <svg width="150" height="105" viewBox="0 0 150 105" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 22 Q46 14 75 26 Q104 14 132 22 L132 86 Q104 78 75 90 Q46 78 18 86 Z" fill="#FFFDF5" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-        <line x1="75" y1="26" x2="75" y2="90" stroke="#2B2D42" stroke-width="3"/>
-        <path d="M28 36 Q48 31 65 38" stroke="#3A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M28 49 Q48 44 65 51" stroke="#3A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M28 62 Q48 57 65 64" stroke="#3A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M85 38 Q102 31 122 36" stroke="#FF5D8F" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M85 51 Q102 44 122 49" stroke="#FF5D8F" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M85 64 Q102 57 122 62" stroke="#FF5D8F" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>`;
-
-    const svgFiveErasers = `
-      <svg width="290" height="75" viewBox="0 0 290 75" xmlns="http://www.w3.org/2000/svg">
-        ${[0, 1, 2, 3, 4].map(i => `
-          <g transform="translate(${10 + i * 55}, 14) rotate(-18 22 22)">
-            <rect x="4" y="8" width="38" height="24" rx="5" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.5"/>
-            <rect x="13" y="8" width="20" height="24" fill="#FFAFCC" stroke="#2B2D42" stroke-width="2.5"/>
-          </g>
-        `).join("")}
-      </svg>`;
-
-    const svgNumberSix = `
-      <svg width="110" height="105" viewBox="0 0 110 105" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="55" cy="52" r="44" fill="#FFF3B0" stroke="#FFD166" stroke-width="4"/>
-        <text x="55" y="75" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5">6</text>
-      </svg>`;
-
-    // =========================================================================
-    // BANK SOAL BAHASA INGGRIS KELAS 1 MI/SD (25 SOAL DARI GAMBAR)
-    // =========================================================================
-    const questions = [
+    /**
+     * BANK SOAL LENGKAP 30 SOAL IPAS KELAS 1 SD (DARI FOTO BUKU HAL. 113 - 118)
+     */
+    const QUESTIONS = [
       {
-        q: "1. Bahasa Inggrisnya “Selamat pagi” adalah ....",
-        options: { A: "good morning", B: "good afternoon", C: "good night" },
-        answer: "A"
+        no: 1,
+        text: "Tanda sesuatu yang terlihat disebut ....",
+        options: { a: "ciri khusus", b: "ciri khas", c: "ciri fisik" },
+        answer: "c"
       },
       {
-        q: "2. Bahasa Inggrisnya “Selamat siang” adalah ....",
-        options: { A: "good morning", B: "good afternoon", C: "good night" },
-        answer: "B"
+        no: 2,
+        text: "Ciri fisik terkait rambut pada gambar adalah ....",
+        imageSvg: `<svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="65" r="32" fill="#FFCCB3"/>
+          <!-- Rambut Ikal / Keriting -->
+          <circle cx="32" cy="52" r="11" fill="#3D2C2E"/><circle cx="36" cy="36" r="11" fill="#3D2C2E"/>
+          <circle cx="50" cy="27" r="12" fill="#3D2C2E"/><circle cx="68" cy="27" r="12" fill="#3D2C2E"/>
+          <circle cx="84" cy="36" r="11" fill="#3D2C2E"/><circle cx="88" cy="52" r="11" fill="#3D2C2E"/>
+          <circle cx="30" cy="68" r="10" fill="#3D2C2E"/><circle cx="90" cy="68" r="10" fill="#3D2C2E"/>
+          <circle cx="49" cy="64" r="3.5" fill="#2B2D42"/><circle cx="71" cy="64" r="3.5" fill="#2B2D42"/>
+          <path d="M52 77Q60 84 68 77" stroke="#D90429" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M35 112C35 96 85 96 85 112" fill="#EF476F"/>
+        </svg>`,
+        options: { a: "rambut ikal", b: "rambut lurus", c: "rambut putih" },
+        answer: "a"
       },
       {
-        q: "3. Arti dari “What is your name” adalah ....",
-        options: { A: "siapa ibumu", B: "siapa namamu", C: "siapa kakakmu" },
-        answer: "B"
+        no: 3,
+        text: "Anggota tubuh di kepala bagian samping adalah ....",
+        options: { a: "hidung", b: "telinga", c: "mulut" },
+        answer: "b"
       },
       {
-        q: "4. Arti dari “Good night” adalah ....",
-        options: { A: "selamat pagi", B: "selamat tinggal", C: "selamat tidur" },
-        answer: "C"
+        no: 4,
+        text: "Bagian tubuh penghubung kepala dan badan adalah ....",
+        options: { a: "leher", b: "dagu", c: "bahu" },
+        answer: "a"
       },
       {
-        q: "5. Arti dari “Good afternoon” adalah ....",
-        options: { A: "selamat malam", B: "selamat pagi", C: "selamat siang" },
-        answer: "C"
+        no: 5,
+        text: "Kuku tumbuh di bagian ....",
+        options: { a: "tangan", b: "kaki", c: "jari" },
+        answer: "c"
       },
       {
-        q: "6. Di bawah ini penulisan kalimat yang benar adalah ....",
-        options: { A: "My name is Riska", B: "My name is riska", C: "my name is Riska" },
-        answer: "A"
+        no: 6,
+        text: "Tania melihat pelangi di langit. Anggota tubuh yang digunakan adalah ....",
+        options: { a: "telinga", b: "tangan", c: "mata" },
+        answer: "c"
       },
       {
-        q: "7. Yusuf: “...”   Malik: “M-a-l-i-k”",
-        options: { A: "hello", B: "spell your name", C: "good bye" },
-        answer: "B"
+        no: 7,
+        text: "Ari mengayuh sepeda. Sepeda melaju di jalan. Bagian tubuh yang digunakan adalah ....",
+        options: { a: "kaki", b: "tangan", c: "kepala" },
+        answer: "a"
       },
       {
-        q: "8. Alif: “Hi, I am Alif. What is ... name?”  Dafa: “My name is Dafa.”",
-        options: { A: "your", B: "my", C: "you" },
-        answer: "A"
+        no: 8,
+        text: "Bernapas itu menghirup udara. Kemudian, udara diembuskan keluar. Bagian tubuh yang bekerja adalah ....",
+        options: { a: "mulut", b: "hidung", c: "telinga" },
+        answer: "b"
       },
       {
-        q: "9. Gambar di atas adalah ....",
-        options: { A: "eraser", B: "pencil", C: "bag" },
-        answer: "A",
-        svg: svgEraserSingle
+        no: 9,
+        text: "Pengamatan menggunakan mata ditunjukkan pada gambar ....",
+        options: {
+          a: "📻 Mendengarkan radio (telinga)",
+          b: "🌸 Mencium harum bunga (hidung)",
+          c: "📖 Membaca buku cerita (mata)"
+        },
+        answer: "c"
       },
       {
-        q: "10. Gambar di atas adalah ....",
-        options: { A: "bag", B: "book", C: "pencil" },
-        answer: "B",
-        svg: svgBook
+        no: 10,
+        text: "Rio kerja bakti membersihkan kelas. Keringat yang keluar terlalu banyak. Tubuh Rio akan kekurangan ....",
+        options: { a: "gizi", b: "cairan", c: "makanan" },
+        answer: "b"
       },
       {
-        q: "11. “Glue” artinya ....",
-        options: { A: "spidol", B: "penggaris", C: "lem" },
-        answer: "C"
+        no: 11,
+        text: "Dipta membersihkan selokan rumah. Tubuhnya penuh dengan kotoran. Untuk membersihkan tubuh, Dipta ....",
+        options: { a: "makan", b: "minum", c: "mandi" },
+        answer: "c"
       },
       {
-        q: "12. “Colouring Pencil” artinya ....",
-        options: { A: "pulpen", B: "spidol", C: "pensil warna" },
-        answer: "C"
+        no: 12,
+        text: "Gambar berikut (sikat gigi dan pasta gigi) digunakan untuk merawat ....",
+        imageSvg: `<svg width="160" height="90" viewBox="0 0 160 90">
+          <!-- Pasta Gigi -->
+          <rect x="18" y="32" width="52" height="24" rx="6" fill="#4CC9F0"/>
+          <rect x="70" y="38" width="12" height="12" fill="#FFFFFF" stroke="#4361EE" stroke-width="2"/>
+          <text x="26" y="48" font-size="10" font-weight="bold" fill="#FFF">PASTA</text>
+          <!-- Sikat Gigi -->
+          <rect x="92" y="45" width="56" height="8" rx="4" fill="#FF758F"/>
+          <rect x="126" y="33" width="20" height="12" rx="2" fill="#FFFFFF" stroke="#ADB5BD"/>
+        </svg>`,
+        options: { a: "mata", b: "telinga", c: "gigi" },
+        answer: "c"
       },
       {
-        q: "13. Bahasa Inggrisnya “Tas” adalah ....",
-        options: { A: "pencil case", B: "bag", C: "marker" },
-        answer: "B"
+        no: 13,
+        text: "Alat untuk mengeringkan badan setelah mandi adalah ....",
+        options: {
+          a: "🪮 Sisir rambut",
+          b: "🧣 Handuk mandi",
+          c: "✂️ Pemotong kuku"
+        },
+        answer: "b"
       },
       {
-        q: "14. Lengkapilah huruf berikut!   M _ _ K E R",
-        options: { A: "A - R", B: "R - A", C: "R - I" },
-        answer: "A"
+        no: 14,
+        text: "Tubuh dirawat agar ....",
+        options: { a: "sakit", b: "lemas", c: "sehat" },
+        answer: "c"
       },
       {
-        q: "15. Lengkapilah huruf berikut!   R U L _ _",
-        options: { A: "E - R", B: "R - E", C: "A - R" },
-        answer: "A"
+        no: 15,
+        text: "Kegiatan untuk menjaga tubuh adalah ....",
+        options: {
+          a: "cuci kaki sebelum tidur",
+          b: "bermain seharian di rumah teman",
+          c: "tidur seharian di kamar"
+        },
+        answer: "a"
       },
       {
-        q: "16. Lengkapilah huruf berikut!   C R A Y _ _",
-        options: { A: "N - O", B: "R - N", C: "O - N" },
-        answer: "C"
+        no: 16,
+        text: "Identitas diri adalah ....",
+        options: { a: "jati diri", b: "tahu diri", c: "sadar diri" },
+        answer: "a"
       },
       {
-        q: "17. Lengkapilah huruf berikut!   E I G _ _",
-        options: { A: "I - T", B: "H - T", C: "T - H" },
-        answer: "B"
+        no: 17,
+        text: "Kartu pelajar dimiliki oleh ....",
+        options: { a: "orang tua", b: "anggota koperasi", c: "pelajar" },
+        answer: "c"
       },
       {
-        q: "18. Arti dari “Two” adalah ....",
-        options: { A: "dua", B: "tiga", C: "empat" },
-        answer: "A"
+        no: 18,
+        text: "Identitas kependudukan orang tua berupa ....",
+        options: { a: "KTP", b: "KIA", c: "OSIS" },
+        answer: "a"
       },
       {
-        q: "19. Urutkanlah bilangan berikut!   One  |  Two  |  ....",
-        options: { A: "three", B: "four", C: "five" },
-        answer: "A"
+        no: 19,
+        text: "Hobi dikenal juga dengan ....",
+        options: { a: "keunikan", b: "istimewa", c: "kegemaran" },
+        answer: "c"
       },
       {
-        q: "20. Urutkanlah bilangan berikut!   Eight  |  Nine  |  ....",
-        options: { A: "ten", B: "eleven", C: "twelve" },
-        answer: "A"
+        no: 20,
+        text: "Gambar menunjukkan kegiatan bermain bulu tangkis yang disukai Rio. Hobi Rio adalah ....",
+        imageSvg: `<svg width="140" height="100" viewBox="0 0 140 100">
+          <rect x="10" y="10" width="120" height="80" rx="14" fill="#D8F3DC"/>
+          <line x1="70" y1="20" x2="70" y2="85" stroke="#2D6A4F" stroke-width="3" stroke-dasharray="4"/>
+          <text x="24" y="65" font-size="36">🏸</text>
+          <text x="80" y="65" font-size="34">🏃‍♂️</text>
+        </svg>`,
+        options: { a: "olahraga", b: "mencari ikan", c: "berlibur" },
+        answer: "a"
       },
       {
-        q: "21. Lengkapilah bilangan berikut!   7  |  ....  |  9",
-        options: { A: "6", B: "8", C: "10" },
-        answer: "B"
+        no: 21,
+        text: "Buku cerita anak sering dibaca Tania. Ia dijuluki kutu buku. Hobi Tania adalah ....",
+        options: { a: "bercerita", b: "melukis", c: "membaca" },
+        answer: "c"
       },
       {
-        q: "22. Lengkapilah bilangan berikut!   4  |  ....  |  6",
-        options: { A: "3", B: "5", C: "7" },
-        answer: "B"
+        no: 22,
+        text: "Tania ingin mengobati orang sakit. Mulai sekarang Tania rajin belajar. Agar keinginannya bisa terwujud. Tania bercita-cita menjadi ....",
+        options: { a: "pilot", b: "dokter", c: "guru" },
+        answer: "b"
       },
       {
-        q: "23. Lengkapilah bilangan berikut!   6  |  ....  |  8",
-        options: { A: "5", B: "7", C: "9" },
-        answer: "B"
+        no: 23,
+        text: "Mencari nafkah adalah kewajiban ....",
+        options: { a: "ibu", b: "ayah", c: "anak" },
+        answer: "b"
       },
       {
-        q: "24. Berapakah jumlah penghapus di atas ini?",
-        options: { A: "three erasers", B: "four erasers", C: "five erasers" },
-        answer: "C",
-        svg: svgFiveErasers
+        no: 24,
+        text: "Dipta anak pertama. Dewi anak kedua. Dewi memanggil Dipta dengan ....",
+        options: { a: "adik", b: "kakak", c: "sepupu" },
+        answer: "b"
       },
       {
-        q: "25. I have ... pencils.",
-        options: { A: "six", B: "seven", C: "eight" },
-        answer: "A",
-        svg: svgNumberSix
+        no: 25,
+        text: "Kewajiban anak pada orang tua adalah ....",
+        options: {
+          a: "terpenuhi kebutuhannya",
+          b: "mendapat kasih sayang",
+          c: "mematuhinya"
+        },
+        answer: "c"
+      },
+      {
+        no: 26,
+        text: "Hak anak pada orang tua adalah ....",
+        options: {
+          a: "mendapat kasih sayang",
+          b: "mematuhinya",
+          c: "menghormatinya"
+        },
+        answer: "a"
+      },
+      {
+        no: 27,
+        text: "Ibu dari ayah dipanggil ....",
+        options: { a: "nenek", b: "tante", c: "bibi" },
+        answer: "a"
+      },
+      {
+        no: 28,
+        text: "Hubungan kamu dengan anak pamanmu adalah ....",
+        options: { a: "saudara tiri", b: "saudara kembar", c: "saudara sepupu" },
+        answer: "c"
+      },
+      {
+        no: 29,
+        text: "Garis keturunan dinamakan dengan ....",
+        options: { a: "silsilah", b: "tetangga", c: "teman" },
+        answer: "a"
+      },
+      {
+        no: 30,
+        text: "Keturunan kedua dari keluarga adalah ....",
+        options: { a: "anak", b: "cucu", c: "saudara" },
+        answer: "b"
       }
     ];
 
-    // =========================================================================
-    // STATE APLIKASI & SESI
-    // =========================================================================
-    let studentName = "";
-    let studentClass = "";
-    let sessionId = "";
-    let currentIndex = 0;
-    let userAnswers = new Array(questions.length).fill(null);
-    let soundEnabled = true;
-    let isSubmitting = false;
-
-    const correctMessages = [
-      "Wah, hebat sekali!",
-      "Pintar! Jawabanmu benar!",
-      "Luar biasa! Kamu anak hebat!",
-      "Yeay! Kamu berhasil!",
-      "Pertahankan semangatmu!"
+    /**
+     * PESAN NOTIFIKASI RAMAH ANAK
+     */
+    const PRAISE_MESSAGES = [
+      { title: "Wah, hebat sekali! 🌟", desc: "Kamu menjawab dengan sangat tepat!", avatar: "🦁" },
+      { title: "Pintar! Jawabanmu benar! 🎉", desc: "Teruskan prestasimu yang keren!", avatar: "🐰" },
+      { title: "Luar biasa! Kamu anak hebat! 🏆", desc: "Bintang emas untuk jawabanmu!", avatar: "🐼" },
+      { title: "Yeay! Kamu berhasil! 🎈", desc: "Jawabanmu 100% benar!", avatar: "🦊" },
+      { title: "Pertahankan semangatmu! 🚀", desc: "Kamu anak cerdas dan teliti!", avatar: "🐶" }
     ];
 
-    const wrongMessages = [
-      "Tidak apa-apa, ayo tetap semangat!",
-      "Yuk, coba lebih teliti lagi!",
-      "Kamu pasti bisa!"
+    const ENCOURAGE_MESSAGES = [
+      { title: "Tidak apa-apa, ayo tetap semangat! 🌈", desc: "Belajar itu proses yang menyenangkan!", avatar: "🐻" },
+      { title: "Yuk, coba lebih teliti lagi! 🔍", desc: "Kamu pasti bisa di soal berikutnya!", avatar: "🐨" },
+      { title: "Kamu pasti bisa! 💪", desc: "Tetap tersenyum dan lanjutkan ya!", avatar: "🐧" }
     ];
 
-    // =========================================================================
-    // EFEK SUARA INTERAKTIF (WEB AUDIO API)
-    // =========================================================================
+    /**
+     * STATE APLIKASI
+     */
+    let state = {
+      studentName: "",
+      studentClass: "",
+      sessionId: "",
+      currentIndex: 0,
+      userAnswers: new Array(QUESTIONS.length).fill(null),
+      soundEnabled: true,
+      isSubmitted: false
+    };
+
+    /**
+     * EFEK SUARA CERIA MENGGUNAKAN WEB AUDIO API (TANPA FILE MP3 EKSTERNAL)
+     */
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-    function playTone(freqs, durations, type = "sine") {
-      if (!soundEnabled) return;
-      if (audioCtx.state === "suspended") audioCtx.resume();
+    function playTone(freqs, durations, type = 'sine') {
+      if (!state.soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
       let startTime = audioCtx.currentTime;
-      freqs.forEach((f, idx) => {
+      freqs.forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(f, startTime);
+        osc.frequency.setValueAtTime(freq, startTime);
+
         gain.gain.setValueAtTime(0.18, startTime);
         gain.gain.exponentialRampToValueAtTime(0.001, startTime + durations[idx]);
+
         osc.connect(gain);
         gain.connect(audioCtx.destination);
+
         osc.start(startTime);
         osc.stop(startTime + durations[idx]);
         startTime += durations[idx] * 0.85;
@@ -1040,318 +1156,312 @@
     }
 
     function playClickSound() {
-      playTone([523.25], [0.09], "triangle");
+      playTone([523.25], [0.08], 'triangle');
     }
 
     function playCorrectSound() {
-      playTone([523.25, 659.25, 783.99, 1046.50], [0.12, 0.12, 0.12, 0.3], "triangle");
+      // Nada kemenangan C5 - E5 - G5 - C6
+      playTone([523.25, 659.25, 783.99, 1046.5], [0.12, 0.12, 0.12, 0.35], 'triangle');
     }
 
-    function playWrongSound() {
-      playTone([392.00, 349.23], [0.18, 0.28], "sine");
+    function playGentleSound() {
+      // Nada lembut ramah anak (tidak menakutkan)
+      playTone([440, 392], [0.18, 0.28], 'sine');
     }
 
-    function playFinishSound() {
-      playTone([523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50], [0.12, 0.12, 0.12, 0.2, 0.12, 0.4], "triangle");
+    function playVictoryFanfare() {
+      playTone([523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5], [0.14, 0.14, 0.14, 0.25, 0.14, 0.5], 'triangle');
     }
 
     function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
-      document.getElementById("soundLabel").textContent = soundEnabled ? "Suara Aktif" : "Suara Mati";
-      if (soundEnabled) playClickSound();
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundText').textContent = state.soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+      if (state.soundEnabled) playClickSound();
     }
 
-    // =========================================================================
-    // NAVIGASI HALAMAN
-    // =========================================================================
-    function showScreen(screenId) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(screenId).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    /**
+     * NAVIGASI HALAMAN
+     */
+    function showPage(pageId) {
+      ['pageLogin', 'pageGuide', 'pageQuiz', 'pageResult'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(pageId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function goToInstructions() {
-      playClickSound();
-      const namaInput = document.getElementById("inputNama").value.trim();
-      const kelasInput = document.getElementById("inputKelas").value.trim();
-      const alertBox = document.getElementById("loginAlert");
+    function handleLogin(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('studentName').value.trim();
+      const classVal = document.getElementById('studentClass').value.trim();
 
-      if (!namaInput || !kelasInput) {
-        alertBox.textContent = "⚠️ Yuk, isi Nama Lengkap dan Kelas kamu terlebih dahulu!";
-        alertBox.style.display = "block";
-        return;
-      }
+      if (!nameVal || !classVal) return;
 
-      // Kunci sesi 1x per siswa untuk ujian Bahasa Inggris ini
-      const storageKey = `ujian_bing_done_${namaInput.toLowerCase()}_${kelasInput.toLowerCase()}`;
+      // Cek apakah siswa sudah menyelesaikan sesi ini di perangkat ini
+      const storageKey = `ujian_selesai_${nameVal.toLowerCase()}_${classVal.toLowerCase()}`;
       if (localStorage.getItem(storageKey)) {
-        alertBox.textContent = "✅ Kamu sudah mengerjakan ujian Bahasa Inggris ini sebelumnya. Satu siswa hanya boleh mengirim 1 kali ya!";
-        alertBox.style.display = "block";
+        alert(`Halo ${nameVal}! Kamu sudah menyelesaikan ujian ini sebelumnya. Satu siswa hanya boleh mengerjakan satu kali ya 😊`);
         return;
       }
 
-      alertBox.style.display = "none";
-      studentName = namaInput;
-      studentClass = kelasInput;
-      sessionId = "BING-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+      state.studentName = nameVal;
+      state.studentClass = classVal.toUpperCase();
+      state.sessionId = 'SESI-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
 
-      document.getElementById("greetName").textContent = studentName;
-      showScreen("screen-rules");
+      playClickSound();
+      showPage('pageGuide');
     }
 
     function startQuiz() {
       playClickSound();
-      document.getElementById("studentBadge").textContent = `🧒 ${studentName} (${studentClass})`;
-      currentIndex = 0;
+      document.getElementById('displayStudentTag').textContent = `👦 ${state.studentName} (${state.studentClass})`;
       renderQuestion();
-      showScreen("screen-quiz");
+      showPage('pageQuiz');
     }
 
-    // =========================================================================
-    // RENDER SOAL & PILIHAN JAWABAN
-    // =========================================================================
+    /**
+     * RENDER SOAL & PILIHAN JAWABAN
+     */
     function renderQuestion() {
-      const item = questions[currentIndex];
-      const total = questions.length;
+      const q = QUESTIONS[state.currentIndex];
+      const total = QUESTIONS.length;
 
-      document.getElementById("quizAlert").style.display = "none";
-      document.getElementById("qCounter").textContent = `Soal ${currentIndex + 1} / ${total}`;
+      // Nomor soal & Progress Bar
+      document.getElementById('questionCounter').textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      const percent = ((state.currentIndex + 1) / total) * 100;
+      document.getElementById('progressBar').style.width = `${percent}%`;
 
-      const progressPct = ((currentIndex + 1) / total) * 100;
-      document.getElementById("progressFill").style.width = `${progressPct}%`;
+      // Teks Soal
+      document.getElementById('questionText').textContent = `${q.no}. ${q.text}`;
 
-      // Render Gambar / Ilustrasi jika ada pada soal
-      const mediaEl = document.getElementById("qMedia");
-      if (item.svg) {
-        mediaEl.innerHTML = item.svg;
-        mediaEl.style.display = "flex";
-      } else if (item.img) {
-        mediaEl.innerHTML = `<img src="${item.img}" alt="Gambar Soal" style="max-height:160px; border-radius:14px;">`;
-        mediaEl.style.display = "flex";
+      // Gambar Soal (Jika tersedia)
+      const imgContainer = document.getElementById('questionImage');
+      if (q.imageSvg) {
+        imgContainer.innerHTML = q.imageSvg;
+        imgContainer.classList.remove('hidden');
       } else {
-        mediaEl.innerHTML = "";
-        mediaEl.style.display = "none";
+        imgContainer.innerHTML = '';
+        imgContainer.classList.add('hidden');
       }
 
-      document.getElementById("qText").textContent = item.q;
+      // Pilihan A, B, C
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
 
-      // Render Opsi A, B, C
-      const container = document.getElementById("optionsContainer");
-      container.innerHTML = "";
-
-      ["A", "B", "C"].forEach(optKey => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.setAttribute("data-opt", optKey);
-        if (userAnswers[currentIndex] === optKey) {
-          btn.classList.add("selected");
-        }
+      const keys = ['a', 'b', 'c'];
+      keys.forEach(key => {
+        const isSelected = state.userAnswers[state.currentIndex] === key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card opt-${key} ${isSelected ? 'selected' : ''}`;
+        btn.onclick = () => selectOption(key);
 
         btn.innerHTML = `
-          <div class="option-letter">${optKey}</div>
-          <div>${item.options[optKey]}</div>
+          <span class="opt-letter">${key.toUpperCase()}</span>
+          <span class="opt-content">${q.options[key]}</span>
+          <span class="opt-check">✅</span>
         `;
-
-        btn.onclick = () => selectOption(optKey);
-        container.appendChild(btn);
+        optionsContainer.appendChild(btn);
       });
 
-      const btnPrev = document.getElementById("btnPrev");
-      const btnNext = document.getElementById("btnNext");
-
-      btnPrev.disabled = (currentIndex === 0);
-
-      if (currentIndex === total - 1) {
-        btnNext.className = "btn-nav btn-finish";
-        btnNext.innerHTML = "🏁 KIRIM JAWABAN";
+      // Tombol Navigasi
+      document.getElementById('btnPrev').disabled = state.currentIndex === 0;
+      const btnNext = document.getElementById('btnNext');
+      if (state.currentIndex === total - 1) {
+        btnNext.innerHTML = `KIRIM JAWABAN 🏁`;
+        btnNext.className = 'btn-game btn-success';
       } else {
-        btnNext.className = "btn-nav btn-next";
-        btnNext.innerHTML = "BERIKUTNYA ➡️";
+        btnNext.innerHTML = `BERIKUTNYA ➡️`;
+        btnNext.className = 'btn-game btn-primary';
       }
     }
 
-    function selectOption(optKey) {
-      playClickSound();
-      userAnswers[currentIndex] = optKey;
-      document.getElementById("quizAlert").style.display = "none";
+    function selectOption(choiceKey) {
+      const q = QUESTIONS[state.currentIndex];
+      state.userAnswers[state.currentIndex] = choiceKey;
+      renderQuestion();
 
-      document.querySelectorAll(".option-btn").forEach(btn => {
-        btn.classList.remove("selected");
-        if (btn.getAttribute("data-opt") === optKey) {
-          btn.classList.add("selected");
-        }
-      });
-
-      triggerFeedbackNotification(optKey === questions[currentIndex].answer);
+      const isCorrect = choiceKey === q.answer;
+      showFeedback(isCorrect);
     }
 
-    // =========================================================================
-    // NOTIFIKASI INTERAKTIF BENAR & SALAH
-    // =========================================================================
-    function triggerFeedbackNotification(isCorrect) {
-      const modal = document.getElementById("feedbackModal");
-      const card = document.getElementById("feedbackCard");
-      const emoji = document.getElementById("fbEmoji");
-      const title = document.getElementById("fbTitle");
-      const sub = document.getElementById("fbSub");
+    /**
+     * NOTIFIKASI INTERAKTIF BENAR / SALAH
+     */
+    function showFeedback(isCorrect) {
+      const overlay = document.getElementById('feedbackOverlay');
+      const modal = document.getElementById('feedbackModal');
+      const avatar = document.getElementById('fbAvatar');
+      const title = document.getElementById('fbTitle');
+      const desc = document.getElementById('fbDesc');
+
+      modal.classList.remove('is-correct', 'is-encourage');
 
       if (isCorrect) {
-        playCorrectSound();
-        card.className = "feedback-card";
-        const emojis = ["🌟", "🥳", "🎉", "⭐", "🦁"];
-        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        title.textContent = correctMessages[Math.floor(Math.random() * correctMessages.length)];
-        sub.textContent = "Awesome! Ayo lanjut ke soal berikutnya.";
+        const randomPraise = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+        modal.classList.add('is-correct');
+        avatar.textContent = randomPraise.avatar;
+        title.textContent = randomPraise.title;
+        desc.textContent = randomPraise.desc;
 
-        if (typeof confetti === "function") {
-          confetti({ particleCount: 55, spread: 65, origin: { y: 0.6 } });
+        playCorrectSound();
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 55,
+            spread: 65,
+            origin: { y: 0.65 }
+          });
         }
       } else {
-        playWrongSound();
-        card.className = "feedback-card encourage";
-        const cuteEmojis = ["🐰", "🐻", "🌈", "💪", "🌻"];
-        emoji.textContent = cuteEmojis[Math.floor(Math.random() * cuteEmojis.length)];
-        title.textContent = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
-        sub.textContent = "Kamu masih bisa mengganti jawabanmu atau lanjut ke soal berikutnya.";
+        const randomEncourage = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+        modal.classList.add('is-encourage');
+        avatar.textContent = randomEncourage.avatar;
+        title.textContent = randomEncourage.title;
+        desc.textContent = randomEncourage.desc;
+
+        playGentleSound();
       }
 
-      modal.classList.add("show");
+      overlay.classList.remove('hidden');
     }
 
-    function closeFeedbackAndProceed() {
+    function closeFeedback() {
       playClickSound();
-      document.getElementById("feedbackModal").classList.remove("show");
+      document.getElementById('feedbackOverlay').classList.add('hidden');
     }
 
     function prevQuestion() {
-      playClickSound();
-      if (currentIndex > 0) {
-        currentIndex--;
+      if (state.currentIndex > 0) {
+        playClickSound();
+        state.currentIndex--;
         renderQuestion();
       }
     }
 
     function nextQuestion() {
-      playClickSound();
-      if (!userAnswers[currentIndex]) {
-        document.getElementById("quizAlert").style.display = "block";
+      // Pastikan siswa sudah memilih jawaban sebelum lanjut
+      if (state.userAnswers[state.currentIndex] === null) {
+        playGentleSound();
+        alert("Pilih salah satu jawaban A, B, atau C dulu ya 😊");
         return;
       }
 
-      if (currentIndex < questions.length - 1) {
-        currentIndex++;
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        playClickSound();
+        state.currentIndex++;
         renderQuestion();
       } else {
-        const unansweredIdx = userAnswers.findIndex(ans => ans === null);
-        if (unansweredIdx !== -1) {
-          currentIndex = unansweredIdx;
-          renderQuestion();
-          document.getElementById("quizAlert").textContent = `Soal nomor ${unansweredIdx + 1} belum dijawab. Yuk dijawab dulu! 😊`;
-          document.getElementById("quizAlert").style.display = "block";
-          return;
-        }
         submitExam();
       }
     }
 
-    // =========================================================================
-    // PERHITUNGAN NILAI & PENGIRIMAN KE GOOGLE SPREADSHEET
-    // =========================================================================
+    /**
+     * PERHITUNGAN NILAI & PENGIRIMAN KE GOOGLE SPREADSHEET
+     */
     function submitExam() {
-      if (isSubmitting) return;
-      isSubmitting = true;
+      if (state.isSubmitted) return;
+      state.isSubmitted = true;
 
-      let correctCount = 0;
-      questions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.answer) {
-          correctCount++;
+      let jumlahBenar = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (state.userAnswers[idx] === q.answer) {
+          jumlahBenar++;
         }
       });
 
-      const totalQuestions = questions.length;
-      const wrongCount = totalQuestions - correctCount;
-      const finalScore = Math.round((correctCount / totalQuestions) * 100);
+      const jumlahSoal = QUESTIONS.length;
+      const jumlahSalah = jumlahSoal - jumlahBenar;
+      const nilaiAkhir = Math.round((jumlahBenar / jumlahSoal) * 100);
 
       let predikat = "";
       let trophy = "🏆";
-      if (finalScore >= 90) {
-        predikat = "🌟 Istimewa (Excellent)";
+      if (nilaiAkhir >= 90) {
+        predikat = "🌟 Istimewa (Bintang 5)";
         trophy = "🏆";
-      } else if (finalScore >= 75) {
-        predikat = "⭐ Sangat Baik (Great Job)";
+      } else if (nilaiAkhir >= 80) {
+        predikat = "⭐ Sangat Baik (Bintang 4)";
         trophy = "🥇";
-      } else if (finalScore >= 60) {
-        predikat = "👍 Baik (Good Job)";
-        trophy = "🎖️";
+      } else if (nilaiAkhir >= 70) {
+        predikat = "👍 Baik (Bintang 3)";
+        trophy = "🥈";
       } else {
-        predikat = "🌈 Tetap Semangat Belajar";
-        trophy = "🌟";
+        predikat = "💪 Terus Semangat Belajar!";
+        trophy = "🎖️";
       }
 
-      document.getElementById("resNama").textContent = studentName;
-      document.getElementById("resKelas").textContent = studentClass;
-      document.getElementById("resScore").textContent = finalScore;
-      document.getElementById("resPredikat").textContent = predikat;
-      document.getElementById("resCorrect").textContent = correctCount;
-      document.getElementById("resWrong").textContent = wrongCount;
-      document.getElementById("resultTrophy").textContent = trophy;
+      // Tampilkan di Halaman Hasil
+      document.getElementById('resultTrophy').textContent = trophy;
+      document.getElementById('resStudentInfo').textContent = `${state.studentName} • Kelas ${state.studentClass}`;
+      document.getElementById('resScore').textContent = nilaiAkhir;
+      document.getElementById('resPredikat').textContent = predikat;
+      document.getElementById('resCorrect').textContent = jumlahBenar;
+      document.getElementById('resWrong').textContent = jumlahSalah;
 
-      showScreen("screen-result");
-      playFinishSound();
+      showPage('pageResult');
+      playVictoryFanfare();
 
-      if (typeof confetti === "function") {
-        confetti({ particleCount: 100, spread: 80, origin: { y: 0.55 } });
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
       }
 
-      const storageKey = `ujian_bing_done_${studentName.toLowerCase()}_${studentClass.toLowerCase()}`;
+      // Kunci lokal agar siswa tidak mengirim ganda
+      const storageKey = `ujian_selesai_${state.studentName.toLowerCase()}_${state.studentClass.toLowerCase()}`;
       localStorage.setItem(storageKey, "true");
 
-      const payload = {
-        sessionId: sessionId,
-        nama: studentName,
-        kelas: studentClass,
-        mapel: "Bahasa Inggris Kelas 1 MI/SD",
-        jumlahSoal: totalQuestions,
-        jumlahBenar: correctCount,
-        jumlahSalah: wrongCount,
-        nilaiAkhir: finalScore,
+      // Kirim ke Google Spreadsheet
+      sendToGoogleSheets({
+        sessionId: state.sessionId,
+        nama: state.studentName,
+        kelas: state.studentClass,
+        mapel: "IPAS Kelas 1 SD",
+        jumlahSoal: jumlahSoal,
+        jumlahBenar: jumlahBenar,
+        jumlahSalah: jumlahSalah,
+        nilaiAkhir: nilaiAkhir,
         predikat: predikat
-      };
-
-      const statusEl = document.getElementById("syncStatus");
-
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_URL")) {
-        statusEl.innerHTML = "⚠️ URL Google Apps Script belum dipasang. Nilai tampil di layar.";
-        return;
-      }
-
-      fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      })
-      .then(() => {
-        statusEl.style.background = "#DCFCE7";
-        statusEl.style.color = "#166534";
-        statusEl.innerHTML = "✅ Nilai berhasil terkirim dan tersimpan di Google Spreadsheet Guru!";
-      })
-      .catch(() => {
-        statusEl.style.background = "#FEE2E2";
-        statusEl.style.color = "#991B1B";
-        statusEl.innerHTML = "⚠️ Koneksi terganggu. Silakan tunjukkan layar nilai ini kepada Bapak/Ibu Guru.";
       });
     }
 
-    function finishSession() {
+    function sendToGoogleSheets(payload) {
+      const statusEl = document.getElementById('saveStatus');
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("MASUKKAN_URL")) {
+        statusEl.style.background = "#FFF3CD";
+        statusEl.style.color = "#856404";
+        statusEl.textContent = "⚠️ Mode Demo: URL Google Apps Script belum dipasang di index.html.";
+        return;
+      }
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors", // Menghindari blokir CORS browser pada HP/Laptop
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusEl.style.background = "#D8F3DC";
+        statusEl.style.color = "#1B4332";
+        statusEl.textContent = "✅ Nilai berhasil tersimpan otomatis di Google Spreadsheet Guru!";
+      })
+      .catch(err => {
+        statusEl.style.background = "#FFE5EC";
+        statusEl.style.color = "#A4133C";
+        statusEl.textContent = "❌ Gagal mengirim ke server. Pastikan koneksi internet aktif.";
+        console.error(err);
+      });
+    }
+
+    function finishExam() {
       playClickSound();
-      document.getElementById("inputNama").value = "";
-      document.getElementById("inputKelas").value = "";
-      userAnswers = new Array(questions.length).fill(null);
-      currentIndex = 0;
-      isSubmitting = false;
-      showScreen("screen-login");
+      // Reset ke halaman awal untuk siswa berikutnya (jika memakai 1 perangkat bergantian)
+      document.getElementById('loginForm').reset();
+      state.currentIndex = 0;
+      state.userAnswers = new Array(QUESTIONS.length).fill(null);
+      state.isSubmitted = false;
+      showPage('pageLogin');
     }
   </script>
 </body>
