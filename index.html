@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ujian Online Ceria - Kelas 1 SD/MI</title>
+  <title>Ujian Online Ceria - Kelas 1 SD/MI (25 Soal)</title>
   <!-- Font bulat ramah anak -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,6 @@
 
   <style>
     :root {
-      --bg-sky: #E3F6FF;
       --bg-gradient: linear-gradient(135deg, #E0F4FF 0%, #FFF5E4 50%, #F3E8FF 100%);
       --card-bg: #FFFFFF;
       --blue-pastel: #7BD3EA;
@@ -21,7 +20,6 @@
       --pink-pastel: #FFAFCC;
       --pink-dark: #D64579;
       --yellow-pastel: #FFE66D;
-      --yellow-dark: #C99A00;
       --mint-pastel: #A1EEBD;
       --mint-dark: #258A4E;
       --purple-pastel: #CDB4DB;
@@ -29,7 +27,6 @@
       --text-main: #2D3748;
       --text-muted: #5A677D;
       --shadow-soft: 0 10px 25px rgba(45, 55, 72, 0.08);
-      --shadow-btn: 0 6px 0 rgba(0, 0, 0, 0.14);
     }
 
     * {
@@ -230,7 +227,6 @@
     }
 
     .btn-success {
-      background: linear-gradient(180deg, #7AE582 0%, #48CAE4 100%);
       background: #4CC97B;
       color: #FFFFFF;
       box-shadow: 0 7px 0 #2B9348;
@@ -291,6 +287,8 @@
       margin-bottom: 8px;
       font-weight: 800;
       font-size: 1.05rem;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .q-counter {
@@ -644,7 +642,6 @@
       color: #1D6F8A;
     }
 
-    /* Alert Validasi Sederhana */
     .toast-alert {
       position: fixed;
       top: 18px;
@@ -690,7 +687,6 @@
     <!-- ================= 1. HALAMAN LOGIN ================= -->
     <section id="pageLogin" class="card">
       <div class="hero-illustration">
-        <!-- Ilustrasi SVG Anak Sekolah Ceria & Bintang -->
         <svg width="150" height="130" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="90" cy="78" r="62" fill="#FFF3B0"/>
           <path d="M35 128C42 103 63 92 90 92C117 92 138 103 145 128" fill="#FF6B6B"/>
@@ -754,7 +750,7 @@
     <section id="pageQuiz" class="card hidden">
       <div class="quiz-header">
         <div class="quiz-meta">
-          <span class="q-counter" id="qCounter">Soal 1 dari 17</span>
+          <span class="q-counter" id="qCounter">Soal 1 dari 25</span>
           <span class="student-tag" id="studentTag">Siswa</span>
         </div>
         <div class="progress-track">
@@ -831,9 +827,10 @@
     const MATA_PELAJARAN = "Matematika Kelas 1 SD/MI";
 
     // =========================================================================
-    // BANK SOAL MATEMATIKA KELAS 1 SD/MI (DARI BUKU LATIHAN ULANGAN SEMESTER 1)
+    // BANK SOAL LENGKAP 25 SOAL (HALAMAN 125–130 BUKU LATIHAN)
     // =========================================================================
     const BANK_SOAL = [
+      // --- Halaman 125 (No. 1 - 3) ---
       {
         q: "1. Banyak gambar telepon genggam di bawah ini ada ....",
         visual: `<div style="font-size:2.4rem; letter-spacing:8px;">📱 📱 📱 📱 📱</div>`,
@@ -863,6 +860,8 @@
         ],
         answer: "B"
       },
+
+      // --- Halaman 126 - 127 (No. 4 - 14) ---
       {
         q: "4. Lambang bilangan dua adalah ....",
         options: [
@@ -965,8 +964,111 @@
         ],
         answer: "C"
       },
+
+      // --- Halaman 128 - 129 (No. 15 - 22) ---
       {
-        q: "15. Pengubinan di bawah ini menggunakan bangun berbentuk ....",
+        q: "15. Permukaan benda pada gambar di samping (meja biliar) berbentuk ....",
+        visual: `<div style="width:130px;height:76px;background:#2E8B57;border:8px solid #8B4513;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">🎱 MEJA</div>`,
+        options: [
+          { key: "A", text: "segitiga" },
+          { key: "B", text: "segi empat" },
+          { key: "C", text: "lingkaran" }
+        ],
+        answer: "B"
+      },
+      {
+        q: "16. Permukaan benda yang memiliki bentuk segitiga adalah ....",
+        visual: `<svg width="80" height="72" viewBox="0 0 80 72">
+          <polygon points="40,8 10,64 70,64" fill="none" stroke="#E53E3E" stroke-width="6" stroke-linejoin="round"/>
+        </svg>`,
+        options: [
+          { key: "A", text: "⭕ Cincin / Gelang" },
+          { key: "B", text: "🟩 Papan persegi hijau" },
+          { key: "C", text: "🔺 Bentuk segitiga merah" }
+        ],
+        answer: "C"
+      },
+      {
+        q: "17. Bilangan yang jika ditambah 5 hasilnya 10 adalah ....",
+        options: [
+          { key: "A", text: "4" },
+          { key: "B", text: "5" },
+          { key: "C", text: "15" }
+        ],
+        answer: "B"
+      },
+      {
+        q: "18. Aga memiliki 4 pensil. Muti memiliki 6 pensil. Pensil terbanyak dimiliki oleh ....",
+        options: [
+          { key: "A", text: "Muti dan Aga" },
+          { key: "B", text: "Muti" },
+          { key: "C", text: "Aga" }
+        ],
+        answer: "B"
+      },
+      {
+        q: "19. Bangun yang berukuran lebih kecil dibandingkan bangun lainnya adalah ....",
+        visual: `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;">
+          <span style="padding:14px 18px;background:#F6AD55;border-radius:8px;font-weight:800;">A</span>
+          <span style="padding:18px 22px;background:#63B3ED;border-radius:8px;font-weight:800;">B</span>
+          <span style="padding:6px 10px;background:#68D391;border-radius:6px;font-weight:800;font-size:0.9rem;">C</span>
+          <span style="padding:14px 14px;background:#F687B3;border-radius:50%;font-weight:800;">D</span>
+          <span style="padding:10px 12px;background:#FBD38D;border-radius:8px;font-weight:800;">E</span>
+        </div>`,
+        options: [
+          { key: "A", text: "A, B, dan C" },
+          { key: "B", text: "B dan D" },
+          { key: "C", text: "C, D, dan E" }
+        ],
+        answer: "C"
+      },
+      {
+        q: "20. Pasangan bangun dengan warna yang sama adalah ....",
+        visual: `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-weight:800;">
+          <span style="padding:6px 12px;background:#FAF089;border-radius:50%;">A (Kuning)</span>
+          <span style="padding:6px 12px;background:#90CDF4;border-radius:50%;">B (Biru)</span>
+          <span style="padding:6px 12px;background:#FBB6CE;border-radius:6px;">C (Merah Muda)</span>
+          <span style="padding:6px 12px;background:#FBB6CE;border-radius:6px;">D (Merah Muda)</span>
+          <span style="padding:6px 12px;background:#90CDF4;border-radius:6px;">E (Biru)</span>
+          <span style="padding:6px 12px;background:#FAF089;border-radius:6px;">F (Kuning)</span>
+        </div>`,
+        options: [
+          { key: "A", text: "A dan F" },
+          { key: "B", text: "D dan E" },
+          { key: "C", text: "C dan F" }
+        ],
+        answer: "A"
+      },
+      {
+        q: "21. Pasangan bangun D dan E adalah bangun yang sama dalam hal ....",
+        visual: `<div style="display:flex;gap:14px;justify-content:center;align-items:center;font-weight:800;">
+          <div style="width:44px;height:44px;background:#F687B3;display:flex;align-items:center;justify-content:center;border-radius:6px;">D</div>
+          <div style="width:44px;height:44px;background:#63B3ED;display:flex;align-items:center;justify-content:center;border-radius:6px;">E</div>
+        </div>`,
+        options: [
+          { key: "A", text: "ukuran" },
+          { key: "B", text: "warna" },
+          { key: "C", text: "bentuk" }
+        ],
+        answer: "C"
+      },
+      {
+        q: "22. Bangun A dan C pada gambar di samping memiliki kesamaan dalam hal ....",
+        visual: `<div style="display:flex;gap:14px;justify-content:center;align-items:center;font-weight:800;">
+          <div style="width:46px;height:46px;background:#FAF089;display:flex;align-items:center;justify-content:center;border-radius:6px;">A</div>
+          <div style="width:46px;height:46px;background:#FBB6CE;display:flex;align-items:center;justify-content:center;border-radius:6px;">C</div>
+        </div>`,
+        options: [
+          { key: "A", text: "bentuk" },
+          { key: "B", text: "ukuran" },
+          { key: "C", text: "warna" }
+        ],
+        answer: "A"
+      },
+
+      // --- Halaman 130 (No. 23 - 25) ---
+      {
+        q: "23. Pengubinan di bawah ini menggunakan bangun berbentuk ....",
         visual: `<svg width="140" height="85" viewBox="0 0 140 85">
           <g transform="translate(70,8) rotate(45)">
             <rect x="0" y="0" width="18" height="18" fill="#4ECDC4" stroke="#fff" stroke-width="1.5"/>
@@ -988,7 +1090,7 @@
         answer: "B"
       },
       {
-        q: "16. Bentuk pengurangan yang sepadan dengan penjumlahan 6 + 2 = 8 adalah ....",
+        q: "24. Bentuk pengurangan yang sepadan dengan penjumlahan 6 + 2 = 8 adalah ....",
         options: [
           { key: "A", text: "6 − 2 = 4" },
           { key: "B", text: "8 − 4 = 4" },
@@ -997,7 +1099,7 @@
         answer: "C"
       },
       {
-        q: "17. Bentuk penjumlahan yang sama artinya dengan pengurangan 5 − 3 = 2 adalah ....",
+        q: "25. Bentuk penjumlahan yang sama artinya dengan pengurangan 5 − 3 = 2 adalah ....",
         options: [
           { key: "A", text: "5 + 3 = 8" },
           { key: "B", text: "3 + 2 = 5" },
@@ -1016,7 +1118,6 @@
       kelas: "",
       currentIndex: 0,
       userAnswers: new Array(BANK_SOAL.length).fill(null),
-      feedbackShownFor: new Array(BANK_SOAL.length).fill(false),
       soundEnabled: true,
       submitted: false
     };
@@ -1036,7 +1137,7 @@
     ];
 
     // =========================================================================
-    // EFEK SUARA WEB AUDIO API (TANPA FILE EKSTERNAL)
+    // EFEK SUARA WEB AUDIO API
     // =========================================================================
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -1059,7 +1160,6 @@
         osc.start(now);
         osc.stop(now + 0.09);
       } else if (type === 'correct') {
-        // Nada ceria naik (C5 - E5 - G5 - C6)
         const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((freq, idx) => {
           const o = audioCtx.createOscillator();
@@ -1074,7 +1174,6 @@
           o.stop(now + idx * 0.09 + 0.26);
         });
       } else if (type === 'wrong') {
-        // Nada lembut menyemangati
         osc.type = 'sine';
         osc.frequency.setValueAtTime(380, now);
         osc.frequency.linearRampToValueAtTime(320, now + 0.22);
@@ -1106,14 +1205,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Toggle Suara
     document.getElementById('btnSound').addEventListener('click', () => {
       state.soundEnabled = !state.soundEnabled;
       document.getElementById('btnSound').textContent = state.soundEnabled ? '🔊' : '🔇';
       if (state.soundEnabled) playTone('click');
     });
 
-    // 1. Login -> Petunjuk
     document.getElementById('btnMulaiUjian').addEventListener('click', () => {
       const nama = document.getElementById('inputNama').value.trim();
       const kelas = document.getElementById('inputKelas').value;
@@ -1138,7 +1235,6 @@
       showPage('pageGuide');
     });
 
-    // 2. Petunjuk -> Halaman Soal
     document.getElementById('btnMulaiMengerjakan').addEventListener('click', () => {
       playTone('click');
       state.currentIndex = 0;
@@ -1155,12 +1251,10 @@
       const total = BANK_SOAL.length;
       const item = BANK_SOAL[idx];
 
-      // Nomor & Progress bar
       document.getElementById('qCounter').textContent = `Soal ${idx + 1} dari ${total}`;
       const percent = Math.round(((idx + 1) / total) * 100);
       document.getElementById('progressFill').style.width = `${percent}%`;
 
-      // Teks Soal & Gambar Visual
       document.getElementById('questionText').textContent = item.q;
       const visualEl = document.getElementById('questionVisual');
       if (item.visual) {
@@ -1171,7 +1265,6 @@
         visualEl.classList.add('hidden');
       }
 
-      // Render Tombol Pilihan A, B, C
       const optContainer = document.getElementById('optionsContainer');
       optContainer.innerHTML = "";
       const selectedKey = state.userAnswers[idx];
@@ -1189,7 +1282,6 @@
         optContainer.appendChild(btn);
       });
 
-      // Tombol Navigasi
       document.getElementById('btnPrev').disabled = (idx === 0);
       const btnNext = document.getElementById('btnNext');
       if (idx === total - 1) {
@@ -1252,7 +1344,6 @@
       document.getElementById('feedbackOverlay').classList.add('hidden');
     });
 
-    // Navigasi Sebelumnya
     document.getElementById('btnPrev').addEventListener('click', () => {
       if (state.currentIndex > 0) {
         playTone('click');
@@ -1261,7 +1352,6 @@
       }
     });
 
-    // Navigasi Berikutnya / Kirim
     document.getElementById('btnNext').addEventListener('click', () => {
       const idx = state.currentIndex;
       if (!state.userAnswers[idx]) {
@@ -1274,7 +1364,6 @@
         state.currentIndex++;
         renderQuestion();
       } else {
-        // Cek apakah ada soal yang belum dijawab
         const unansweredIdx = state.userAnswers.findIndex(ans => ans === null);
         if (unansweredIdx !== -1) {
           showToast(`📝 Soal nomor ${unansweredIdx + 1} belum dijawab!`);
@@ -1308,7 +1397,6 @@
       else if (nilaiAkhir >= 70) predikat = "👍 Baik (Terus Semangat)";
       else predikat = "💪 Perlu Berlatih Lagi";
 
-      // Tampilkan halaman hasil
       document.getElementById('resultStudentInfo').textContent = `${state.namaSiswa} — Kelas ${state.kelas}`;
       document.getElementById('finalScore').textContent = nilaiAkhir;
       document.getElementById('predicateBadge').textContent = predikat;
@@ -1321,7 +1409,6 @@
         confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
       }
 
-      // Kirim data ke Google Apps Script
       const statusEl = document.getElementById('saveStatus');
       if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_URL")) {
         statusEl.style.background = "#FFF8D6";
@@ -1359,7 +1446,6 @@
       }
     }
 
-    // Tombol Selesai (Reset untuk siswa berikutnya)
     document.getElementById('btnFinish').addEventListener('click', () => {
       playTone('click');
       state = {
@@ -1368,7 +1454,6 @@
         kelas: "",
         currentIndex: 0,
         userAnswers: new Array(BANK_SOAL.length).fill(null),
-        feedbackShownFor: new Array(BANK_SOAL.length).fill(false),
         soundEnabled: state.soundEnabled,
         submitted: false
       };
